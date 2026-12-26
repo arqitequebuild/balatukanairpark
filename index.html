@@ -135,6 +135,11 @@
     }
     .leaflet-control-attribution a { color: #8a8f98 !important; }
 
+    /* dark inversion filter on tile pane */
+    .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(95%) saturate(35%);
+    }
+
     /* custom marker label */
     .map-label {
       background: transparent;
