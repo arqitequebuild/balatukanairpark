@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Northern Mindanao's proposed sovereign STOL airpark, emergency diversion hub, and watershed sanctuary on Mt. Balatukan overlooking Gingoog Bay." />
   <meta name="twitter:image"       content="https://balatukanairpark.vercel.app/og-preview.png" />
 
-  <!-- Inline SVG Favicon: obsidian square + white crosshair / runway vector -->
+  <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090a'/%3E%3Crect x='5' y='15' width='22' height='2' fill='%23ededed'/%3E%3Crect x='15' y='5' width='2' height='22' fill='%23ededed'/%3E%3Crect x='9' y='14' width='14' height='4' rx='1' fill='%23ededed'/%3E%3C/svg%3E" />
 
   <!-- Tailwind -->
@@ -135,7 +135,7 @@
     }
     .leaflet-control-attribution a { color: #8a8f98 !important; }
 
-    /* dark inversion filter on tile pane */
+    /* dark inversion filter on tile pane (LOCKED) */
     .leaflet-tile-pane {
       filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(95%) saturate(35%);
     }
@@ -146,6 +146,7 @@
       border: none;
       box-shadow: none;
     }
+    .map-label::before { display: none; }
     .map-label-inner {
       background: #0f1114;
       border: 1px solid #1f2226;
@@ -157,6 +158,8 @@
       padding: 3px 7px;
       white-space: nowrap;
       pointer-events: none;
+      text-align: center;
+      line-height: 1.35;
     }
     .map-label-inner.site-alpha {
       border-color: #34d399;
@@ -181,9 +184,7 @@
 
 <body class="antialiased selection:bg-[#ededed] selection:text-[#08090a]">
 
-  <!-- ══════════════════════════════════════════
-       FIXED HEADER
-  ══════════════════════════════════════════ -->
+  <!-- FIXED HEADER -->
   <header class="fixed top-0 left-0 right-0 z-50 border-b border-hairline bg-obsidian/85 backdrop-blur-md">
     <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
       <a href="#top" class="flex items-center gap-3 font-mono text-xs tracking-widest uppercase">
@@ -203,9 +204,7 @@
 
   <main id="top">
 
-    <!-- ══════════════════════════════════════════
-         HERO
-    ══════════════════════════════════════════ -->
+    <!-- HERO -->
     <section class="relative flex min-h-screen flex-col justify-center overflow-hidden border-b border-hairline grid-bg pt-14">
       <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]"
            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900"
@@ -265,9 +264,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════
-         01 // STRATEGIC CORRIDOR
-    ══════════════════════════════════════════ -->
+    <!-- 01 // STRATEGIC CORRIDOR -->
     <section id="corridor" class="border-b border-hairline py-24">
       <div class="mx-auto max-w-7xl px-6">
         <div class="mb-12 flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
@@ -278,7 +275,6 @@
           <div class="font-mono text-xs text-slateMeta">MISAMIS ORIENTAL · GINGOOG BAY FLANK</div>
         </div>
 
-        <!-- Stat cards -->
         <div class="grid grid-cols-1 gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-4">
           <div class="bg-obsidian p-6">
             <div class="font-mono text-[10px] tracking-widest uppercase text-slateMeta">Midpoint Advantage</div>
@@ -302,7 +298,7 @@
           </div>
         </div>
 
-        <!-- ── LEAFLET MAP ── -->
+        <!-- LEAFLET MAP -->
         <div class="mt-8 border border-hairline">
           <div class="flex flex-col items-start justify-between gap-4 border-b border-hairline bg-surface px-6 py-4 sm:flex-row sm:items-center">
             <div>
@@ -315,7 +311,6 @@
             </div>
           </div>
 
-          <!-- Map container -->
           <div id="corridor-map" style="height:420px;"></div>
 
           <div class="grid grid-cols-3 gap-4 border-t border-hairline bg-surface px-6 py-4 font-mono text-[11px] text-slateMeta">
@@ -329,9 +324,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════
-         02 // RUNWAY PHYSICS & STOL CALCULATOR
-    ══════════════════════════════════════════ -->
+    <!-- 02 // RUNWAY PHYSICS & STOL CALCULATOR -->
     <section id="physics" class="border-b border-hairline py-24">
       <div class="mx-auto max-w-7xl px-6">
         <div class="mb-12 flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
@@ -357,7 +350,7 @@
               <div class="grid grid-cols-3 px-6 py-4">
                 <div class="text-slateMeta">Strip Length</div>
                 <div>527 m</div>
-                <div class="text-ink font-medium" id="tbl-length">950 m</div>
+                <div class="text-ink font-medium" id="tbl-length">1502 m</div>
               </div>
               <div class="grid grid-cols-3 px-6 py-4">
                 <div class="text-slateMeta">Strip Width</div>
@@ -367,12 +360,12 @@
               <div class="grid grid-cols-3 px-6 py-4">
                 <div class="text-slateMeta">Elevation</div>
                 <div>2,846 m</div>
-                <div class="text-ink font-medium" id="tbl-elev">1,120 – 1,180 m</div>
+                <div class="text-ink font-medium" id="tbl-elev">1,854 – 1,876 m</div>
               </div>
               <div class="grid grid-cols-3 px-6 py-4">
                 <div class="text-slateMeta">Slope Gradient</div>
                 <div>11.7%</div>
-                <div class="text-emerald-400 font-medium" id="tbl-slope">6.32%</div>
+                <div class="text-emerald-400 font-medium" id="tbl-slope">1.46%</div>
               </div>
               <div class="grid grid-cols-3 px-6 py-4">
                 <div class="text-slateMeta">Primary Class</div>
@@ -389,48 +382,44 @@
               <span class="text-slateMeta">LIVE TELEMETRY</span>
             </div>
 
-            <!-- Live elevation profile SVG -->
             <div class="border-b border-hairline px-6 py-4 bg-surface">
               <div class="font-mono text-[10px] uppercase tracking-widest text-slateMeta mb-3">Elevation Cross-Section</div>
-              <svg id="elev-svg" role="img" aria-label="Live elevation profile of the runway cross-section">
-                <!-- rendered by JS -->
-              </svg>
+              <svg id="elev-svg" role="img" aria-label="Live elevation profile of the runway cross-section"></svg>
             </div>
 
-            <!-- Sliders -->
+            <!-- Sliders — values locked to SITE_CONFIG.defaults (1502 / 1876 / 1854) -->
             <div class="p-6 space-y-6">
               <div>
                 <div class="mb-2 flex justify-between font-mono text-xs">
                   <label for="calc-length" class="text-slateMeta">Runway Length (m)</label>
-                  <span class="text-ink" id="val-length">950 m</span>
+                  <span class="text-ink" id="val-length">1502 m</span>
                 </div>
-                <input id="calc-length" type="range" min="450" max="1500" step="10" value="950" class="w-full" aria-label="Runway length" />
+                <input id="calc-length" type="range" min="450" max="1500" step="10" value="1502" class="w-full" aria-label="Runway length" />
               </div>
               <div>
                 <div class="mb-2 flex justify-between font-mono text-xs">
                   <label for="calc-high" class="text-slateMeta">High-End Elevation (m ASL)</label>
-                  <span class="text-ink" id="val-high">1180 m</span>
+                  <span class="text-ink" id="val-high">1876 m</span>
                 </div>
-                <input id="calc-high" type="range" min="300" max="2000" step="5" value="1180" class="w-full" aria-label="High-end elevation" />
+                <input id="calc-high" type="range" min="300" max="2000" step="5" value="1876" class="w-full" aria-label="High-end elevation" />
               </div>
               <div>
                 <div class="mb-2 flex justify-between font-mono text-xs">
                   <label for="calc-low" class="text-slateMeta">Low-End Elevation (m ASL)</label>
-                  <span class="text-ink" id="val-low">1120 m</span>
+                  <span class="text-ink" id="val-low">1854 m</span>
                 </div>
-                <input id="calc-low" type="range" min="200" max="1900" step="5" value="1120" class="w-full" aria-label="Low-end elevation" />
+                <input id="calc-low" type="range" min="200" max="1900" step="5" value="1854" class="w-full" aria-label="Low-end elevation" />
               </div>
             </div>
 
-            <!-- Output row -->
             <div class="grid grid-cols-3 gap-4 border-t border-hairline px-6 py-5 font-mono">
               <div>
                 <div class="text-[10px] uppercase tracking-wider text-slateMeta">Elevation Drop</div>
-                <div class="mt-1 text-xl font-semibold text-ink" id="out-drop">60 m</div>
+                <div class="mt-1 text-xl font-semibold text-ink" id="out-drop">22 m</div>
               </div>
               <div>
                 <div class="text-[10px] uppercase tracking-wider text-slateMeta">Slope Gradient</div>
-                <div class="mt-1 text-xl font-semibold text-emerald-400" id="out-slope">6.32%</div>
+                <div class="mt-1 text-xl font-semibold text-emerald-400" id="out-slope">1.46%</div>
               </div>
               <div>
                 <div class="text-[10px] uppercase tracking-wider text-slateMeta">Profile Rating</div>
@@ -446,9 +435,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════
-         03 // SAFETY, RESILIENCE & HISTORICAL MANDATE
-    ══════════════════════════════════════════ -->
+    <!-- 03 // SAFETY, RESILIENCE & HISTORICAL MANDATE -->
     <section id="mandate" class="border-b border-hairline py-24">
       <div class="mx-auto max-w-7xl px-6">
         <div class="mb-12 flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
@@ -487,9 +474,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════
-         04 // THE DUAL-ENGINE MODEL
-    ══════════════════════════════════════════ -->
+    <!-- 04 // THE DUAL-ENGINE MODEL -->
     <section id="model" class="border-b border-hairline py-24">
       <div class="mx-auto max-w-7xl px-6">
         <div class="mb-12 border-b border-hairline pb-6">
@@ -522,9 +507,7 @@
     </section>
 
 
-    <!-- ══════════════════════════════════════════
-         05 // FOUNDING SYNDICATE PORTAL
-    ══════════════════════════════════════════ -->
+    <!-- 05 // FOUNDING SYNDICATE PORTAL -->
     <section id="syndicate" class="py-24">
       <div class="mx-auto max-w-3xl px-6">
         <div class="mb-10 border-b border-hairline pb-6">
@@ -581,7 +564,6 @@
               class="w-full border border-hairline bg-surface px-4 py-3 text-sm text-ink placeholder:text-neutral-600 focus:border-ink focus:outline-none"></textarea>
           </div>
 
-          <!-- Error banner (hidden by default) -->
           <div id="form-error" class="hidden border border-red-500/40 bg-red-950/20 p-4 font-mono text-xs text-red-400"></div>
 
           <button type="submit" id="form-submit"
@@ -590,7 +572,6 @@
           </button>
         </form>
 
-        <!-- Success state -->
         <div id="form-confirmation" class="hidden border border-emerald-500/40 bg-emerald-950/20 p-6 font-mono text-xs">
           <div class="text-emerald-400 font-semibold tracking-widest uppercase">DOSSIER ACCESS LOGGED</div>
           <p class="mt-2 text-slateMeta">Your inquiry for <span id="confirm-track" class="text-ink"></span> has been recorded for Site Alpha review.</p>
@@ -607,9 +588,7 @@
   </main>
 
 
-  <!-- ══════════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════════ -->
+  <!-- FOOTER -->
   <footer class="border-t border-hairline bg-obsidian py-10">
     <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-6 font-mono text-[11px] text-slateMeta sm:flex-row sm:items-center">
       <div>
@@ -623,14 +602,12 @@
   </footer>
 
 
-  <!-- ══════════════════════════════════════════
-       LEAFLET JS (loaded before our script)
-  ══════════════════════════════════════════ -->
+  <!-- LEAFLET JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
   <script>
   // =========================================================================
-  // SITE_CONFIG — single source of truth for brand, coords, endpoints
+  // SITE_CONFIG — single source of truth (Dossier V2.0 lock)
   // =========================================================================
   const SITE_CONFIG = {
     brandName:    "BALATUKAN AIRPARK",
@@ -641,21 +618,37 @@
     architectName:"LOUIEWOOD",
     architectUrl: "https://louiewood.com",
 
-    // Map configuration
+    // Generalized Site Alpha pin — exact THR-A / THR-B GPS gated behind NCNDA
     map: {
-      siteAlpha: { lat: 8.77,   lng: 125.11, label: "SITE ALPHA",   sub: "Mt. Balatukan / Gingoog Flank" },
-      cdo:       { lat: 8.656,  lng: 124.521,label: "CDO / LAGUINDINGAN", sub: "West Anchor" },
-      butuan:    { lat: 8.951,  lng: 125.544,label: "BUTUAN / BANCASI",   sub: "East Anchor" },
+      siteAlpha: {
+        lat: 8.8240,
+        lng: 124.9520,
+        label: "SITE ALPHA SECTOR",
+        sub: "Gingoog–Medina Flank · Pre-Survey"
+      },
+      cdo: {
+        lat: 8.6122,
+        lng: 124.4565,
+        label: "CDO / LAGUINDINGAN",
+        sub: "West Anchor (RPMY)"
+      },
+      butuan: {
+        lat: 8.9512,
+        lng: 125.4780,
+        label: "BUTUAN / BANCASI",
+        sub: "East Anchor (RPME)"
+      }
     },
 
-    // Runway defaults
+    // STOL Slope Calculator defaults locked to 1,502 m ridge profile
+    // (1,876 m high end / 1,854 m low end, ~1.46% avg grade)
     defaults: {
-      runwayLength: 950,
-      highElev:     1180,
-      lowElev:      1120
+      runwayLength: 1502,
+      highElev:     1876,
+      lowElev:      1854
     },
 
-    // Form endpoint: Formspree production endpoint for Site Alpha syndicate leads
+    // Formspree production endpoint
     formEndpoint: "https://formspree.io/f/xnpvlova"
   };
 
@@ -672,7 +665,8 @@
 
 
   // =========================================================================
-  // 01 // LEAFLET CORRIDOR MAP
+  // 01 // LEAFLET CORRIDOR MAP — snippet integration (permanent tooltips,
+  //      keyless OSM, generalized Site Alpha pin, clean anchor labels)
   // =========================================================================
   (function initMap() {
     const { siteAlpha, cdo, butuan } = SITE_CONFIG.map;
@@ -681,111 +675,54 @@
       center: [8.82, 124.95],
       zoom:   9,
       zoomControl: true,
-      scrollWheelZoom: false,   // avoids accidental scroll-hijack on mobile
+      scrollWheelZoom: false,
       attributionControl: true
     });
 
-    // OpenStreetMap standard tiles
+    // $0 keyless dark-filtered OSM layer (CSS filter on .leaflet-tile-pane)
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19
     }).addTo(map);
 
-    // ── Helper: custom DivIcon label ──
-    function makeLabel(text, sub, isSite) {
-      return L.divIcon({
-        className: 'map-label',
-        html: `<div class="map-label-inner${isSite ? ' site-alpha' : ''}">${text}<br><span style="font-size:9px;opacity:.6;">${sub}</span></div>`,
-        iconAnchor: [0, 0]
+    const dotIcon = (color) =>
+      L.divIcon({
+        className: '',
+        html: `<div style="width:10px;height:10px;background:${color};border:2px solid #090a0c;box-shadow:0 0 12px ${color};"></div>`,
+        iconSize: [10, 10],
+        iconAnchor: [5, 5]
       });
-    }
 
-    // ── Dot marker SVG (crisp square) ──
-    function dotIcon(color) {
-      return L.divIcon({
-        className: 'map-label',
-        html: `<div style="width:8px;height:8px;background:${color};border:1px solid ${color};transform:translate(-4px,-4px);"></div>`,
-        iconAnchor: [0, 0]
-      });
-    }
+    const corridor = L.polyline(
+      [
+        [cdo.lat, cdo.lng],
+        [siteAlpha.lat, siteAlpha.lng],
+        [butuan.lat, butuan.lng]
+      ],
+      {
+        color: '#34d399',
+        weight: 1.5,
+        opacity: 0.7,
+        dashArray: '6 6'
+      }
+    ).addTo(map);
 
-    // ── Haversine distance (km) ──
-    function haversine(a, b) {
-      const R = 6371;
-      const dLat = (b.lat - a.lat) * Math.PI / 180;
-      const dLng = (b.lng - a.lng) * Math.PI / 180;
-      const h = Math.sin(dLat/2)**2 +
-                Math.cos(a.lat * Math.PI/180) *
-                Math.cos(b.lat * Math.PI/180) *
-                Math.sin(dLng/2)**2;
-      return R * 2 * Math.asin(Math.sqrt(h));
-    }
-
-    // ── Corridor polyline ──
-    const corridorCoords = [
-      [cdo.lat,       cdo.lng],
-      [siteAlpha.lat, siteAlpha.lng],
-      [butuan.lat,    butuan.lng]
-    ];
-
-    const corridor = L.polyline(corridorCoords, {
-      color: '#8a8f98',
-      weight: 1.5,
-      dashArray: '6 5',
-      opacity: 0.7
-    }).addTo(map);
-
-    // Click / hover popup with distances
-    const dCDO    = haversine(cdo,    siteAlpha).toFixed(0);
-    const dButuan = haversine(siteAlpha, butuan).toFixed(0);
-    const dTotal  = haversine(cdo, butuan).toFixed(0);
-
-    corridor.bindPopup(
-      `<div style="line-height:1.7">
-        <div style="color:#34d399;font-size:10px;letter-spacing:.1em;margin-bottom:4px;">CORRIDOR DISTANCES</div>
-        <div>CDO → Site Alpha: <strong style="color:#ededed">${dCDO} km</strong></div>
-        <div>Site Alpha → Butuan: <strong style="color:#ededed">${dButuan} km</strong></div>
-        <div style="border-top:1px solid #1f2226;margin-top:5px;padding-top:5px;">
-        CDO → Butuan total: <strong style="color:#ededed">${dTotal} km</strong></div>
-      </div>`,
-      { maxWidth: 220 }
-    );
-    corridor.on('mouseover', function() { this.openPopup(); });
-
-    // ── Markers ──
-    // CDO
-    L.marker([cdo.lat, cdo.lng], { icon: dotIcon('#8a8f98') }).addTo(map);
-    L.marker([cdo.lat + 0.04, cdo.lng + 0.03],
-      { icon: makeLabel(cdo.label, cdo.sub, false) }).addTo(map);
-
-    // Butuan
-    L.marker([butuan.lat, butuan.lng], { icon: dotIcon('#8a8f98') }).addTo(map);
-    L.marker([butuan.lat + 0.04, butuan.lng - 0.08],
-      { icon: makeLabel(butuan.label, butuan.sub, false) }).addTo(map);
-
-    // Site Alpha — emerald dot + pulsing ring effect via box-shadow
-    L.marker([siteAlpha.lat, siteAlpha.lng], {
-      icon: L.divIcon({
-        className: 'map-label',
-        html: `<div style="
-          width:10px;height:10px;
-          background:#34d399;
-          border:1px solid #34d399;
-          transform:translate(-5px,-5px);
-          box-shadow:0 0 0 4px rgba(52,211,153,.15),0 0 0 8px rgba(52,211,153,.07);
-        "></div>`,
-        iconAnchor: [0, 0]
-      })
-    }).addTo(map)
-      .bindPopup(
-        `<div>
-          <div style="color:#34d399;font-size:10px;letter-spacing:.1em;margin-bottom:3px;">SITE ALPHA</div>
-          <div>Mt. Balatukan / Gingoog Flank</div>
-          <div style="color:#8a8f98;margin-top:3px;">${SITE_CONFIG.map.siteAlpha.lat}° N, ${SITE_CONFIG.map.siteAlpha.lng}° E</div>
-        </div>`
+    function addAnchor(point, color, isSite, direction = 'top', offsetY = -8) {
+      const marker = L.marker([point.lat, point.lng], { icon: dotIcon(color) }).addTo(map);
+      marker.bindTooltip(
+        `<div class="map-label-inner${isSite ? ' site-alpha' : ''}">` +
+          `${point.label}<br><span style="font-size:9px;opacity:.65;">${point.sub}</span>` +
+        `</div>`,
+        { permanent: true, direction, offset: [0, offsetY], className: 'map-label' }
       );
-    L.marker([siteAlpha.lat + 0.05, siteAlpha.lng + 0.03],
-      { icon: makeLabel(siteAlpha.label, siteAlpha.sub, true) }).addTo(map);
+      return marker;
+    }
+
+    addAnchor(cdo,       '#8a8f98', false, 'bottom', 10);
+    addAnchor(siteAlpha, '#34d399', true,  'top',   -10);
+    addAnchor(butuan,    '#8a8f98', false, 'top',   -10);
+
+    map.fitBounds(corridor.getBounds(), { padding: [52, 52] });
   })();
 
 
@@ -797,19 +734,19 @@
   const lowInput  = document.getElementById('calc-low');
   const elevSVG   = document.getElementById('elev-svg');
 
-  // SVG dimensions (coordinate space)
+  // Lock slider values to SITE_CONFIG.defaults on load
+  lenInput.value  = SITE_CONFIG.defaults.runwayLength;
+  highInput.value = SITE_CONFIG.defaults.highElev;
+  lowInput.value  = SITE_CONFIG.defaults.lowElev;
+
   const SVG_W = 480, SVG_H = 110;
   const PAD_L = 48, PAD_R = 16, PAD_T = 12, PAD_B = 28;
   const PLOT_W = SVG_W - PAD_L - PAD_R;
   const PLOT_H = SVG_H - PAD_T - PAD_B;
-
-  // Lukla reference gradient
   const LUKLA_PCT = 11.7;
 
   function buildElevSVG(length, highElev, lowElev, slope) {
     const drop = highElev - lowElev;
-
-    // Map elevations to SVG Y (high elev -> low Y on screen)
     const elevMin = Math.min(lowElev, highElev) - 20;
     const elevMax = Math.max(lowElev, highElev) + 40;
     const elevRange = elevMax - elevMin;
@@ -821,21 +758,15 @@
     const x0 = PAD_L, x1 = PAD_L + PLOT_W;
     const yHigh = toY(highElev);
     const yLow  = toY(lowElev);
-
-    // Lukla reference line: same low-end, same horizontal span, 11.7% slope
     const luklaHigh = lowElev + (LUKLA_PCT / 100) * length;
     const yLukla = toY(luklaHigh);
-
-    // Hatch pattern below runway
     const groundPts =
       `${x0},${yHigh} ${x1},${yLow} ${x1},${SVG_H - PAD_B} ${x0},${SVG_H - PAD_B}`;
 
-    // Slope colour
     let slopeHex = '#34d399';
     if (slope > 12)      slopeHex = '#f87171';
     else if (slope > 8.5) slopeHex = '#fbbf24';
 
-    // Midpoint of runway for label
     const xMid = (x0 + x1) / 2;
     const yMid = (yHigh + yLow) / 2 - 10;
 
@@ -848,45 +779,29 @@
     <rect x="${PAD_L}" y="${PAD_T}" width="${PLOT_W}" height="${PLOT_H + PAD_B}"/>
   </clipPath>
 </defs>
-
-<!-- Ground fill -->
 <polygon points="${groundPts}" fill="url(#hatch)" clip-path="url(#plot-clip)" />
 <polygon points="${groundPts}" fill="rgba(31,34,38,0.4)" clip-path="url(#plot-clip)" />
-
-<!-- Baseline -->
 <line x1="${x0}" y1="${SVG_H - PAD_B}" x2="${x1}" y2="${SVG_H - PAD_B}"
   stroke="#1f2226" stroke-width="1"/>
-
-<!-- Lukla reference dashed line -->
 <line x1="${x0}" y1="${yLukla}" x2="${x1}" y2="${yLow}"
   stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
 <text x="${x0 + 4}" y="${yLukla - 4}" fill="#8a8f98" font-size="8" letter-spacing="0.05em">
   LUKLA REF 11.7%
 </text>
-
-<!-- Runway surface -->
 <line x1="${x0}" y1="${yHigh}" x2="${x1}" y2="${yLow}"
   stroke="${slopeHex}" stroke-width="2.5"/>
-
-<!-- End dots -->
 <rect x="${x0 - 3}" y="${yHigh - 3}" width="6" height="6" fill="${slopeHex}"/>
 <rect x="${x1 - 3}" y="${yLow  - 3}" width="6" height="6" fill="${slopeHex}"/>
-
-<!-- Elevation delta label -->
 <line x1="${x1 + 4}" y1="${yHigh}" x2="${x1 + 4}" y2="${yLow}"
   stroke="#1f2226" stroke-width="1"/>
 <line x1="${x1 + 1}" y1="${yHigh}" x2="${x1 + 7}" y2="${yHigh}"
   stroke="#1f2226" stroke-width="1"/>
 <line x1="${x1 + 1}" y1="${yLow}"  x2="${x1 + 7}" y2="${yLow}"
   stroke="#1f2226" stroke-width="1"/>
-
-<!-- Slope label on runway -->
 <text x="${xMid}" y="${yMid}" fill="${slopeHex}" font-size="11" text-anchor="middle"
   font-weight="600" letter-spacing="0.04em">
   ${slope.toFixed(2)}%
 </text>
-
-<!-- Axis elevation labels -->
 <text x="${PAD_L - 4}" y="${yHigh + 3}" fill="#8a8f98" font-size="9" text-anchor="end">
   ${highElev}m
 </text>
@@ -952,7 +867,6 @@
     document.getElementById('out-aircraft').textContent = `Eligible Class: ${aircraft}`;
     document.getElementById('tbl-class').textContent    = shortClass;
 
-    // Redraw SVG
     elevSVG.setAttribute('viewBox', `0 0 ${SVG_W} ${SVG_H}`);
     elevSVG.innerHTML = buildElevSVG(length, high, low, slope);
   }
@@ -1007,7 +921,6 @@
       timestamp: new Date().toISOString()
     };
 
-    // Basic validation
     if (!payload.name || !payload.email) {
       errorBox.textContent = 'Full name and email are required.';
       errorBox.classList.remove('hidden');
@@ -1017,7 +930,6 @@
     const endpoint = (SITE_CONFIG.formEndpoint || '').trim();
 
     if (!endpoint) {
-      // Dev / no-endpoint mode: log locally, show confirmation with note
       console.info('[BALATUKAN AIRPARK] Form submission (no endpoint configured):', payload);
       document.getElementById('confirm-track').textContent = payload.track;
       devNote.classList.remove('hidden');
@@ -1026,7 +938,6 @@
       return;
     }
 
-    // ── Async POST mode ──
     submitBtn.textContent = 'Transmitting...';
     submitBtn.classList.add('form-btn-loading');
     submitBtn.setAttribute('aria-busy', 'true');
@@ -1062,7 +973,6 @@
   document.getElementById('reset-form').addEventListener('click', () => {
     form.reset();
     errorBox.classList.add('hidden');
-    // Reset track buttons to default
     trackBtns.forEach(b => {
       b.classList.remove('border-ink', 'bg-surface', 'text-ink');
       b.classList.add('border-hairline', 'bg-obsidian', 'text-slateMeta');
