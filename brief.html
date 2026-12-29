@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Balatukan Airpark — 1-Page Executive Brief (Site Alpha)</title>
+  <meta name="description" content="Print-ready 1-page executive brief for Balatukan Airpark (Site Alpha): Northern Mindanao corridor safety gap, 1,502 m pre-survey baseline, multi-LGU road-first rationale, and gated NCNDA access." />
+  <meta name="theme-color" content="#090a0c" />
+
+  <!-- Brand Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type"        content="article" />
+  <meta property="og:url"         content="https://balatukanairpark.vercel.app/brief.html" />
+  <meta property="og:title"       content="Balatukan Airpark — Executive Brief (1-Page)" />
+  <meta property="og:description" content="Pre-survey STOL/SAR aviation infrastructure brief for the CDO–Gingoog–Butuan corridor. Exact THR-A/THR-B coordinates withheld pending NCNDA." />
+  <meta property="og:image"       content="https://balatukanairpark.vercel.app/og-image.png" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:image"      content="https://balatukanairpark.vercel.app/og-image.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:          #090a0c;
+      --paper:       #0e1014;
+      --surface:     #13171d;
+      --hairline:    #20252d;
+      --hairline-hi: #303844;
+      --ink:         #eef0f2;
+      --ink-body:    #c3c9d3;
+      --meta:        #8a929e;
+      --emerald:     #34d399;
+      --emerald-bg:  rgba(52, 211, 153, 0.08);
+      --emerald-ln:  rgba(52, 211, 153, 0.36);
+      --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono:   'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Screen-only toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 10, 12, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .toolbar-inner {
+      max-width: 210mm;
+      margin-inline: auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .tb-brand img {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .tb-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border: 1px solid var(--hairline-hi);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .btn:hover { border-color: var(--emerald); }
+
+    .btn-print {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .btn-print:hover {
+      background: #d8dce2;
+      border-color: #d8dce2;
+    }
+
+    /* Sheet wrapper */
+    .page-wrap {
+      padding: 24px 16px 40px;
+    }
+
+    .sheet {
+      max-width: 210mm;
+      margin-inline: auto;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      padding: 26px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Brief header */
+    .brief-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--hairline-hi);
+    }
+
+    .bh-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .emblem-badge {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      background: #090a0c;
+      border: 1px solid var(--hairline-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .emblem-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .bh-kicker {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .bh-title {
+      margin-top: 2px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .bh-sub {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      color: var(--meta);
+      text-transform: uppercase;
+    }
+
+    .bh-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1.55;
+      color: var(--meta);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bh-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Notice strip */
+    .notice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      padding: 7px 12px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-ln);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .notice-bar span.muted { color: var(--ink-body); }
+
+    /* Lead thesis */
+    .thesis {
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .thesis strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section blocks */
+    .b-section {
+      border-top: 1px solid var(--hairline);
+      padding-top: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .b-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .b-heading h2 {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .b-heading span {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    /* Two-column layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .brief-head { flex-direction: column; align-items: flex-start; }
+      .bh-meta { text-align: left; }
+      .sheet { padding: 20px 18px; }
+    }
+
+    /* Baseline metrics strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--hairline);
+      border: 1px solid var(--hairline);
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-cell {
+      background: var(--surface);
+      padding: 9px 10px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .kpi-k {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .kpi-v {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-v.em { color: var(--emerald); }
+
+    .kpi-caveat {
+      margin-top: 7px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      line-height: 1.45;
+      color: var(--meta);
+    }
+
+    /* Compact incident table */
+    .brief-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .brief-table th,
+    .brief-table td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    .brief-table tr:last-child td { border-bottom: 0; }
+
+    .brief-table th {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--meta);
+      background: var(--surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .brief-table td.mono {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .brief-table td.desc { color: var(--ink-body); }
+
+    /* Bullet lists */
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.2px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bullet-mark {
+      font-family: var(--font-mono);
+      color: var(--emerald);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .bullet-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Sequencing phases */
+    .phase-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .phase-row { grid-template-columns: 1fr; }
+    }
+
+    .phase-box {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 8px 10px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .phase-tag {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .phase-name {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .phase-desc {
+      margin-top: 3px;
+      font-size: 9.8px;
+      line-height: 1.4;
+      color: var(--meta);
+    }
+
+    /* NCNDA Contact Box */
+    .ncnda-box {
+      border: 1px solid var(--hairline-hi);
+      background: var(--surface);
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .ncnda-copy {
+      max-width: 62%;
+      font-size: 10.6px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+
+    .ncnda-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .ncnda-contact {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1.55;
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .ncnda-contact span {
+      display: block;
+      color: var(--meta);
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 640px) {
+      .ncnda-copy { max-width: 100%; }
+      .ncnda-contact { text-align: left; }
+    }
+
+    /* Footer */
+    .brief-foot {
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 8.8px;
+      letter-spacing: 0.03em;
+      color: var(--meta);
+    }
+
+    .brief-foot strong { color: var(--ink); font-weight: 600; }
+
+    /* =========================================================================
+       PRINT STYLES — Single-Page A4 / Letter PDF Export
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 11mm 12mm;
+    }
+
+    @media print {
+      :root {
+        --bg:          #ffffff;
+        --paper:       #ffffff;
+        --surface:     #f6f8fa;
+        --hairline:    #d4d9e1;
+        --hairline-hi: #adb5c2;
+        --ink:         #0b0d10;
+        --ink-body:    #2c333d;
+        --meta:        #596270;
+        --emerald:     #0b7a57;
+        --emerald-bg:  #edf8f3;
+        --emerald-ln:  #8fd3bc;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0b0d10 !important;
+        font-size: 11.5px;
+      }
+
+      .no-print { display: none !important; }
+
+      .page-wrap {
+        padding: 0 !important;
+      }
+
+      .sheet {
+        max-width: none !important;
+        width: 100% !important;
+        border: 0 !important;
+        padding: 0 !important;
+        gap: 12px !important;
+        background: #ffffff !important;
+      }
+
+      .emblem-badge {
+        background: #090a0c !important;
+        border-color: #090a0c !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .notice-bar,
+      .kpi-cell,
+      .brief-table th,
+      .phase-box,
+      .ncnda-box {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .bh-title { font-size: 19px; }
+      .kpi-v { font-size: 12px; }
+      .thesis { font-size: 10.6px; }
+      .bullet-list { font-size: 9.8px; gap: 5px; }
+      .brief-table { font-size: 9.6px; }
+      .brief-table th, .brief-table td { padding: 5px 7px; }
+      .ncnda-copy { font-size: 9.4px; }
+      .brief-foot { font-size: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN TOOLBAR (HIDDEN IN PRINT / PDF) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-inner">
+      <a href="./index.html" class="tb-brand">
+        <img src="./logo.png" alt="Balatukan Airpark emblem" width="22" height="22" />
+        <span>BALATUKAN AIRPARK // BRIEF</span>
+      </a>
+      <div class="tb-actions">
+        <a href="./index.html" class="btn">← Full Dossier</a>
+        <button type="button" class="btn btn-print" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-PAGE EXECUTIVE BRIEF -->
+  <main class="page-wrap">
+    <article class="sheet">
+
+      <!-- HEADER -->
+      <header class="brief-head">
+        <div class="bh-left">
+          <div class="emblem-badge">
+            <img src="./logo.png" alt="Balatukan Airpark emblem" width="42" height="42" />
+          </div>
+          <div>
+            <div class="bh-kicker">Executive Summary Brief // 1-Page Memorandum</div>
+            <h1 class="bh-title">BALATUKAN AIRPARK</h1>
+            <div class="bh-sub">Site Alpha Sector · Gingoog–Medina Flank · Northern Mindanao</div>
+          </div>
+        </div>
+        <div class="bh-meta">
+          <strong>DOSSIER V2.1</strong><br />
+          CLASSIFICATION: PUBLIC PRE-SURVEY<br />
+          REF: RPMY — ALPHA — RPME<br />
+          ISSUED: 2026
+        </div>
+      </header>
+
+      <!-- DISCLAIMER STRIP -->
+      <div class="notice-bar">
+        <span>PRE-SURVEY CONCEPT MODEL · NOT FOR NAVIGATION</span>
+        <span class="muted">Exact THR-A / THR-B Coordinates Withheld Under NCNDA</span>
+      </div>
+
+      <!-- EXECUTIVE THESIS -->
+      <p class="thesis">
+        <strong>Balatukan Airpark (Site Alpha)</strong> is a proposed, conservation-aligned STOL aviation and upland resilience concept serving the <strong>Cagayan de Oro–Gingoog–Butuan corridor</strong>. Positioned adjacent to—and <strong>strictly outside</strong>—the 8,423 ha core protected zone of the Mt. Balatukan Range Natural Park (+1,222 ha buffer), the facility is conceived to strengthen <strong>Emergency Search &amp; Rescue (SAR), MedEvac staging, aerial wildfire monitoring, and low-impact eco-aviation access</strong> while anchoring shared multi-LGU infrastructure development.
+      </p>
+
+      <!-- 01 // PRE-SURVEY BASELINE -->
+      <section class="b-section">
+        <div class="b-heading">
+          <h2>01 // Pre-Survey Baseline Parameters</h2>
+          <span>Generalized Concept Geometry · Not Survey-Certified</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-cell">
+            <div class="kpi-k">Strip Length</div>
+            <div class="kpi-v">1,502 m</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-k">High-End Elev.</div>
+            <div class="kpi-v">1,876 m</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-k">Low-End Elev.</div>
+            <div class="kpi-v">1,854 m</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-k">Elev. Drop</div>
+            <div class="kpi-v">22 m</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-k">Avg. Grade</div>
+            <div class="kpi-v em">1.46%</div>
+          </div>
+        </div>
+        <p class="kpi-caveat">
+          Ref. width: 23 m (compare Lukla VNLK: 527 m × 20 m, 11.70% slope at 2,846 m ASL). Public sector reference: generalized Gingoog–Medina flank (8.8240° N, 124.9520° E). High-elevation density altitude (~1,865 m ASL), prevailing winds, obstacle limitation surfaces (OLS), LiDAR survey, environmental compliance, and CAAP airspace review govern actual operational eligibility.
+        </p>
+      </section>
+
+      <!-- 02 // CORRIDOR SAFETY GAP -->
+      <section class="b-section">
+        <div class="b-heading">
+          <h2>02 // CDO–Gingoog–Butuan Corridor Safety Gap</h2>
+          <span>Historical Window: Feb 01–02 (1997–1999)</span>
+        </div>
+        <table class="brief-table">
+          <thead>
+            <tr>
+              <th style="width: 118px;">Date / Ref</th>
+              <th style="width: 210px;">Incident</th>
+              <th>Operational Lesson &amp; Resilience Gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">Feb 01, 1997<br />RP-C1500</td>
+              <td><strong>Airspan Cessna 500 Citation I</strong><br />Mt. Balatukan</td>
+              <td class="desc">CDO–Butuan positioning flight impacted terrain climbing toward 8,000 ft in reduced visibility. Both pilots lost.</td>
+            </tr>
+            <tr>
+              <td class="mono">Feb 02, 1998<br />Flight 387</td>
+              <td><strong>Cebu Pacific DC-9-32</strong><br />Mt. Sumagaya</td>
+              <td class="desc">Scheduled service from Manila to CDO struck neighboring ridge under low cloud cover, highlighting severe weather-ceiling exposure.</td>
+            </tr>
+            <tr>
+              <td class="mono">Feb 01, 1999<br />Rec. Jun 2004</td>
+              <td><strong>Light Cessna Aircraft</strong><br />~30 km NE of Gingoog City</td>
+              <td class="desc">Butuan–CDO refueling flight remained unlocated for over five years without local upland SAR staging infrastructure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 03 // MULTI-LGU ROAD-FIRST & CONSERVATION -->
+      <section class="b-section">
+        <div class="b-heading">
+          <h2>03 // Multi-LGU Road-First Rationale &amp; Conservation Posture</h2>
+          <span>Shared Public Benefit · Phased Governance</span>
+        </div>
+        <div class="grid-2">
+          <ul class="bullet-list">
+            <li><span class="bullet-mark">—</span><span><strong>All-Weather Upland Access First:</strong> Road hardening, drainage, and utility corridors connecting Gingoog, Medina, and eastern Misamis Oriental serve upland communities, agriculture, and disaster response <em>before</em> aviation works begin.</span></li>
+            <li><span class="bullet-mark">—</span><span><strong>Strategic Midpoint Leverage:</strong> Positioned ~122 km (road) from Cagayan de Oro and ~74 km from Butuan City, enabling ~25 min rotary transfer coverage across Gingoog Bay, Camiguin, and interior valleys.</span></li>
+          </ul>
+          <ul class="bullet-list">
+            <li><span class="bullet-mark">—</span><span><strong>Strict Protected-Area Exclusion:</strong> Concept footprint remains strictly outside the 8,423 ha Mt. Balatukan Range Natural Park core boundary, aligned with watershed stewardship and native-species reforestation goals.</span></li>
+            <li><span class="bullet-mark">—</span><span><strong>Institutional Alignment:</strong> Early sequencing emphasizes coordination with LGUs, DENR, CAAP, NDRRMC/rescue units, and host communities to establish measurable public-safety and conservation covenants.</span></li>
+          </ul>
+        </div>
+        <div class="phase-row">
+          <div class="phase-box">
+            <div class="phase-tag">Phase 01 · Validation</div>
+            <div class="phase-name">NCNDA, Survey &amp; Tenure</div>
+            <div class="phase-desc">Boundary verification, LiDAR/OLS desk study, meteorological logging, and multi-LGU stakeholder alignment.</div>
+          </div>
+          <div class="phase-box">
+            <div class="phase-tag">Phase 02 · Civic Spine</div>
+            <div class="phase-name">Road-First &amp; Rotary Pad</div>
+            <div class="phase-desc">Access road improvements, comms/weather station, and initial emergency SAR / MedEvac / wildfire rotary staging.</div>
+          </div>
+          <div class="phase-box">
+            <div class="phase-tag">Phase 03 · Gateway</div>
+            <div class="phase-name">STOL &amp; Endowment</div>
+            <div class="phase-desc">Regulatory-cleared STOL utility strip, low-impact eco-aviation operations, and recurring watershed endowment allocation.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 // GATED NCNDA CONTACT -->
+      <section class="b-section">
+        <div class="b-heading">
+          <h2>04 // Controlled Data-Room &amp; NCNDA Access</h2>
+          <span>No Exact Threshold Coordinates Disclosed Publicly</span>
+        </div>
+        <div class="ncnda-box">
+          <div class="ncnda-copy">
+            <strong>Restricted Technical Package:</strong> Exact <code>THR-A</code> / <code>THR-B</code> coordinates, parcel geometry, and raw elevation profiles are released strictly under executed <strong>Non-Circumvention, Non-Disclosure Agreement (NCNDA)</strong> to verified landowners, civil/aviation engineers, public agencies, and institutional partners.
+          </div>
+          <div class="ncnda-contact">
+            <span>Controlled Inquiry Portal</span>
+            <strong>balatukanairpark.vercel.app/#syndicate</strong><br />
+            <span>Direct Review · Zero Public Coordinate Release</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="brief-foot">
+        <div><strong>BALATUKAN AIRPARK</strong> · Site Alpha Dossier V2.1 (Pre-Survey Concept Brief)</div>
+        <div>Concept, corridor framing, and digital infrastructure architected by <strong>LOUIEWOOD</strong> (2026).</div>
+      </footer>
+
+    </article>
+  </main>
+
+</body>
+</html>

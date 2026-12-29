@@ -5,26 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta -->
-  <title>Balatukan Airpark — Site Alpha Dossier V2.0</title>
+  <title>Balatukan Airpark — Site Alpha Dossier V2.1</title>
   <meta name="description" content="Pre-survey aviation infrastructure dossier for Northern Mindanao: emergency SAR, wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside Mt. Balatukan core protected zones." />
   <meta name="theme-color" content="#090a0c" />
 
   <!-- Open Graph -->
-  <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://balatukanairpark.vercel.app/" />
-  <meta property="og:title"       content="Balatukan Airpark — Site Alpha Dossier V2.0" />
-  <meta property="og:description" content="Pre-survey aviation infrastructure dossier for Northern Mindanao: emergency SAR, wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside core protected zones." />
-  <meta property="og:image"       content="https://balatukanairpark.vercel.app/og-preview.png" />
+  <meta property="og:type"         content="website" />
+  <meta property="og:site_name"    content="Balatukan Airpark" />
+  <meta property="og:url"          content="https://balatukanairpark.vercel.app/" />
+  <meta property="og:title"        content="Balatukan Airpark — Site Alpha Dossier V2.1" />
+  <meta property="og:description"  content="Pre-survey STOL/SAR aviation infrastructure dossier for Northern Mindanao: emergency diversion, wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside core protected zones." />
+  <meta property="og:image"        content="https://balatukanairpark.vercel.app/og-image.png" />
+  <meta property="og:image:type"   content="image/png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt"    content="Balatukan Airpark — Site Alpha Pre-Survey STOL/SAR Dossier, architected by LOUIEWOOD (2026)" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:url"         content="https://balatukanairpark.vercel.app/" />
-  <meta name="twitter:title"       content="Balatukan Airpark — Site Alpha Dossier V2.0" />
-  <meta name="twitter:description" content="Pre-survey aviation infrastructure dossier for Northern Mindanao: emergency SAR, wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside core protected zones." />
-  <meta name="twitter:image"       content="https://balatukanairpark.vercel.app/og-preview.png" />
+  <meta name="twitter:title"       content="Balatukan Airpark — Site Alpha Dossier V2.1" />
+  <meta name="twitter:description" content="Pre-survey STOL/SAR aviation infrastructure dossier for Northern Mindanao: emergency diversion, wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside core protected zones." />
+  <meta name="twitter:image"       content="https://balatukanairpark.vercel.app/og-image.png" />
+  <meta name="twitter:image:alt"   content="Balatukan Airpark — Site Alpha Pre-Survey STOL/SAR Dossier, architected by LOUIEWOOD (2026)" />
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090a0c'/%3E%3Crect x='5' y='15' width='22' height='2' fill='%23eef0f2'/%3E%3Crect x='15' y='5' width='2' height='22' fill='%23eef0f2'/%3E%3Crect x='11' y='13.5' width='10' height='5' fill='%2334d399'/%3E%3C/svg%3E" />
+  <!-- Brand Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -185,11 +192,12 @@
       min-width: 0;
     }
 
-    .brand-marker {
-      width: 7px;
-      height: 7px;
+    .brand-logo {
+      width: 24px;
+      height: 24px;
       flex-shrink: 0;
-      background: var(--emerald);
+      display: block;
+      object-fit: contain;
     }
 
     .brand-name {
@@ -1445,7 +1453,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-link" aria-label="Balatukan Airpark home">
-        <span class="brand-marker" aria-hidden="true"></span>
+        <img src="./logo.png" alt="Balatukan Airpark emblem" class="brand-logo" width="24" height="24" />
         <span id="nav-brand" class="brand-name">BALATUKAN AIRPARK</span>
         <span class="brand-sector">// SITE ALPHA</span>
       </a>
@@ -1479,7 +1487,7 @@
 
       <div class="container hero-content">
         <div class="hero-meta-row">
-          <span class="doc-tag" id="hero-status">DOSSIER V2.0 // PRE-SURVEY</span>
+          <span class="doc-tag" id="hero-status">DOSSIER V2.1 // PRE-SURVEY</span>
           <span id="hero-coords">8.77° N, 125.11° E · MT. BALATUKAN MASSIF</span>
         </div>
 
@@ -1492,6 +1500,7 @@
         <div class="hero-actions">
           <a href="#corridor" class="btn-primary">Review Dossier <span aria-hidden="true">↓</span></a>
           <a href="#syndicate" class="btn-secondary">Gated Inquiry</a>
+          <a href="./brief.html" class="btn-secondary">Executive Brief (Print / PDF)</a>
         </div>
 
         <div class="hero-metrics">
@@ -1876,7 +1885,7 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>BALATUKAN AIRPARK · Site Alpha Dossier V2.0</div>
+      <div>BALATUKAN AIRPARK · Site Alpha Dossier V2.1</div>
       <div class="footer-credit">
         Concept, corridor framing, and digital infrastructure architected by <a id="footer-architect" href="https://louiewood.com" target="_blank" rel="noopener noreferrer">LOUIEWOOD</a> (2026).
       </div>
@@ -1889,11 +1898,11 @@
 
   <script>
   // =========================================================================
-  // SITE_CONFIG — Single Source of Truth (Dossier V2.0)
+  // SITE_CONFIG — Single Source of Truth (Dossier V2.1)
   // =========================================================================
   const SITE_CONFIG = {
     brandName:     "BALATUKAN AIRPARK",
-    statusBadge:   "DOSSIER V2.0 // PRE-SURVEY",
+    statusBadge:   "DOSSIER V2.1 // PRE-SURVEY",
     coordinates:   "8.77° N, 125.11° E · MT. BALATUKAN MASSIF",
     architectName: "LOUIEWOOD",
     architectUrl:  "https://louiewood.com",
