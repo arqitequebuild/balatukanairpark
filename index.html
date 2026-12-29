@@ -1,263 +1,1515 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth bg-[#08090a] text-[#ededed]">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta -->
-  <title>Balatukan Airpark — Site Alpha Dossier</title>
-  <meta name="description" content="Northern Mindanao's proposed sovereign STOL airpark, emergency diversion hub, and watershed sanctuary on Mt. Balatukan overlooking Gingoog Bay." />
+  <title>Balatukan Airpark — Site Alpha Dossier V2.0</title>
+  <meta name="description" content="Pre-survey aviation infrastructure dossier for Northern Mindanao: emergency SAR, wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside Mt. Balatukan core protected zones." />
+  <meta name="theme-color" content="#090a0c" />
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://balatukanairpark.vercel.app/" />
-  <meta property="og:title"       content="Balatukan Airpark — Site Alpha Dossier" />
-  <meta property="og:description" content="Northern Mindanao's proposed sovereign STOL airpark, emergency diversion hub, and watershed sanctuary on Mt. Balatukan overlooking Gingoog Bay." />
+  <meta property="og:title"       content="Balatukan Airpark — Site Alpha Dossier V2.0" />
+  <meta property="og:description" content="Pre-survey aviation infrastructure dossier for Northern Mindanao: emergency SAR, wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside core protected zones." />
   <meta property="og:image"       content="https://balatukanairpark.vercel.app/og-preview.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:url"         content="https://balatukanairpark.vercel.app/" />
-  <meta name="twitter:title"       content="Balatukan Airpark — Site Alpha Dossier" />
-  <meta name="twitter:description" content="Northern Mindanao's proposed sovereign STOL airpark, emergency diversion hub, and watershed sanctuary on Mt. Balatukan overlooking Gingoog Bay." />
+  <meta name="twitter:title"       content="Balatukan Airpark — Site Alpha Dossier V2.0" />
+  <meta name="twitter:description" content="Pre-survey aviation infrastructure dossier for Northern Mindanao: emergency SAR, wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside core protected zones." />
   <meta name="twitter:image"       content="https://balatukanairpark.vercel.app/og-preview.png" />
 
   <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090a'/%3E%3Crect x='5' y='15' width='22' height='2' fill='%23ededed'/%3E%3Crect x='15' y='5' width='2' height='22' fill='%23ededed'/%3E%3Crect x='9' y='14' width='14' height='4' rx='1' fill='%23ededed'/%3E%3C/svg%3E" />
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090a0c'/%3E%3Crect x='5' y='15' width='22' height='2' fill='%23eef0f2'/%3E%3Crect x='15' y='5' width='2' height='22' fill='%23eef0f2'/%3E%3Crect x='11' y='13.5' width='10' height='5' fill='%2334d399'/%3E%3C/svg%3E" />
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#08090a',
-            surface:  '#0f1114',
-            hairline: '#1f2226',
-            slateMeta:'#8a8f98',
-            ink:      '#ededed',
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
-    /* ── Base ── */
+    /* =========================================================================
+       DESIGN TOKENS — Obsidian Data Room
+       ========================================================================= */
+    :root {
+      --bg:            #090a0c;
+      --bg-elev:       #0e1014;
+      --surface:       #12151a;
+      --surface-hover: #171b21;
+      --hairline:      #1e232a;
+      --hairline-hi:   #2d343e;
+      --ink:           #eef0f2;
+      --ink-secondary: #b7bdc7;
+      --meta:          #8a929e;
+      --muted:         #5e6673;
+      --emerald:       #34d399;
+      --emerald-dim:   rgba(52, 211, 153, 0.12);
+      --emerald-line:  rgba(52, 211, 153, 0.38);
+      --amber:         #fbbf24;
+      --danger:        #f87171;
+      --danger-dim:    rgba(248, 113, 113, 0.08);
+      --danger-line:   rgba(248, 113, 113, 0.38);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --max-w: 1200px;
+      --header-h: 56px;
+    }
+
+    /* =========================================================================
+       RESET & BASE
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      background-color: #08090a;
-      color: #ededed;
-      font-feature-settings: "cv02","cv03","cv04","cv11";
-    }
-    .grid-bg {
-      background-image:
-        linear-gradient(to right,  rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    /* ── Range Sliders ── */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #1f2226;
-      height: 2px;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 12px;
-      height: 12px;
-      background: #ededed;
-      border-radius: 1px;
-      cursor: pointer;
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 12px;
-      height: 12px;
-      background: #ededed;
-      border: none;
-      border-radius: 1px;
-      cursor: pointer;
-    }
-    input[type="range"]:focus-visible {
-      outline: 2px solid #ededed;
-      outline-offset: 3px;
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
 
-    /* ── Leaflet dark overrides ── */
-    .leaflet-container {
-      background: #08090a !important;
-      font-family: 'JetBrains Mono', monospace;
+    ::selection {
+      background: var(--ink);
+      color: var(--bg);
     }
-    .leaflet-control-zoom a {
-      background: #0f1114 !important;
-      color: #ededed !important;
-      border-color: #1f2226 !important;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .leaflet-control-zoom a:hover {
-      background: #1f2226 !important;
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
     }
-    .leaflet-popup-content-wrapper {
-      background: #0f1114;
-      color: #ededed;
-      border: 1px solid #1f2226;
-      border-radius: 0;
-      box-shadow: none;
-      font-family: 'JetBrains Mono', monospace;
+
+    h1, h2, h3, p, ul, figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    ul { list-style: none; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding-inline: 32px; }
+    }
+
+    /* =========================================================================
+       FOCUS ACCESSIBILITY
+       ========================================================================= */
+    :focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       FIXED HEADER
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(9, 10, 12, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
       font-size: 11px;
-    }
-    .leaflet-popup-tip { background: #0f1114; }
-    .leaflet-popup-close-button { color: #8a8f98 !important; }
-    .leaflet-attribution-flag { display: none !important; }
-    .leaflet-control-attribution {
-      background: rgba(8,9,10,0.75) !important;
-      color: #8a8f98 !important;
-      font-size: 9px;
-      border-top: 1px solid #1f2226;
-    }
-    .leaflet-control-attribution a { color: #8a8f98 !important; }
-
-    /* dark inversion filter on tile pane (LOCKED) */
-    .leaflet-tile-pane {
-      filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(95%) saturate(35%);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      min-width: 0;
     }
 
-    /* custom marker label */
-    .map-label {
+    .brand-marker {
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      background: var(--emerald);
+    }
+
+    .brand-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .brand-sector {
+      display: none;
+      color: var(--meta);
+    }
+
+    @media (min-width: 640px) {
+      .brand-sector { display: inline; }
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .nav-desktop a {
+      transition: color 140ms ease;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--hairline-hi);
+      padding: 6px 12px;
+      color: var(--ink) !important;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--emerald);
+      background: var(--emerald-dim);
+    }
+
+    .nav-mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 820px) {
+      .nav-desktop { display: flex; }
+      .nav-mobile-cta { display: none; }
+    }
+
+    /* =========================================================================
+       HERO
+       ========================================================================= */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: min(100svh, 880px);
+      padding-top: calc(var(--header-h) + 48px);
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--hairline);
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(52, 211, 153, 0.04), transparent 70%),
+        var(--bg);
+      overflow: hidden;
+    }
+
+    .hero-contours {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.075;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .doc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline-hi);
+      color: var(--ink);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .doc-tag::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 6.2vw, 4.75rem);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      max-width: 14ch;
+    }
+
+    .hero-subtitle {
+      margin-top: 22px;
+      max-width: 62ch;
+      font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+      line-height: 1.65;
+      color: var(--meta);
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 12px 22px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #d8dce2;
+    }
+
+    .btn-secondary {
       background: transparent;
-      border: none;
-      box-shadow: none;
+      border-color: var(--hairline-hi);
+      color: var(--ink-secondary);
     }
-    .map-label::before { display: none; }
-    .map-label-inner {
-      background: #0f1114;
-      border: 1px solid #1f2226;
-      color: #ededed;
-      font-family: 'JetBrains Mono', monospace;
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 24px;
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 768px) {
+      .hero-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px 32px;
+        margin-top: 84px;
+      }
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .metric-value {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value.accent {
+      color: var(--emerald);
+    }
+
+    /* =========================================================================
+       SECTIONS & HEADINGS
+       ========================================================================= */
+    .section {
+      padding-block: 72px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section.no-border {
+      border-bottom: 0;
+    }
+
+    @media (min-width: 768px) {
+      .section { padding-block: 96px; }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 22px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 700px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 44px;
+      }
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .section-title {
+      margin-top: 8px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .section-ref {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       01 // CORRIDOR CARDS & MAP
+       ========================================================================= */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--hairline);
+      border: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 600px) {
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .stat-cell {
+      background: var(--bg);
+      padding: 24px;
+    }
+
+    .stat-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .stat-figure {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-desc {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--meta);
+    }
+
+    /* Map frame */
+    .map-frame {
+      margin-top: 28px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-elev);
+    }
+
+    .map-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
+    }
+
+    @media (min-width: 640px) {
+      .map-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+      }
+    }
+
+    .map-title {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 3px 7px;
-      white-space: nowrap;
-      pointer-events: none;
-      text-align: center;
-      line-height: 1.35;
-    }
-    .map-label-inner.site-alpha {
-      border-color: #34d399;
-      color: #34d399;
+      color: var(--meta);
     }
 
-    /* ── Elevation SVG profile ── */
-    #elev-svg {
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 6px;
+      border: 1px solid var(--meta);
+    }
+
+    .legend-swatch.alpha {
+      border-color: var(--emerald);
+      background: var(--emerald-dim);
+    }
+
+    .legend-swatch.line {
+      height: 0;
+      border: 0;
+      border-top: 1.5px dashed var(--emerald);
+    }
+
+    #corridor-map {
       width: 100%;
-      height: 140px;
-      display: block;
-      overflow: visible;
-    }
-    #elev-svg text {
-      font-family: 'JetBrains Mono', monospace;
+      height: 340px;
+      background: var(--bg);
+      z-index: 1;
     }
 
-    /* ── Form states ── */
-    .form-btn-loading { opacity: 0.6; pointer-events: none; }
+    @media (min-width: 640px) {
+      #corridor-map { height: 420px; }
+    }
+
+    .map-footer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--meta);
+    }
+
+    @media (min-width: 720px) {
+      .map-footer {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 14px 24px;
+      }
+      .map-footer .mf-center { text-align: center; }
+      .map-footer .mf-right  { text-align: right; }
+    }
+
+    .map-footer strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .map-footer strong.alpha {
+      color: var(--emerald);
+    }
+
+    .map-note {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    /* Leaflet Dark Overrides */
+    .leaflet-container {
+      background: var(--bg) !important;
+      font-family: var(--font-mono) !important;
+    }
+
+    /* Keyless OpenStreetMap dark-mode inversion */
+    .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(94%) saturate(28%);
+    }
+
+    .leaflet-control-zoom {
+      border: 1px solid var(--hairline-hi) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .leaflet-control-zoom a {
+      background: rgba(18, 21, 26, 0.92) !important;
+      color: var(--ink) !important;
+      border-bottom-color: var(--hairline) !important;
+      border-radius: 0 !important;
+      width: 28px !important;
+      height: 28px !important;
+      line-height: 26px !important;
+      font-size: 14px !important;
+    }
+
+    .leaflet-control-zoom a:hover {
+      background: var(--surface-hover) !important;
+      color: var(--emerald) !important;
+    }
+
+    .leaflet-control-attribution {
+      background: rgba(9, 10, 12, 0.84) !important;
+      color: var(--muted) !important;
+      font-family: var(--font-mono) !important;
+      font-size: 9px !important;
+      padding: 2px 6px !important;
+      border-top: 1px solid var(--hairline);
+      border-left: 1px solid var(--hairline);
+    }
+
+    .leaflet-control-attribution a {
+      color: var(--meta) !important;
+    }
+
+    .leaflet-popup-content-wrapper {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .leaflet-popup-content { margin: 10px 12px; }
+    .leaflet-popup-tip { background: var(--surface); border: 1px solid var(--hairline-hi); }
+    .leaflet-popup-close-button { color: var(--meta) !important; }
+
+    /* Non-drifting permanent tooltips */
+    .leaflet-tooltip.map-label {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .leaflet-tooltip.map-label::before {
+      display: none !important;
+    }
+
+    .map-label-inner {
+      background: rgba(9, 10, 12, 0.92);
+      border: 1px solid var(--hairline-hi);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 7px;
+      white-space: nowrap;
+      line-height: 1.35;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .map-label-inner .sub {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--meta);
+    }
+
+    .map-label-inner.site-alpha {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: rgba(9, 10, 12, 0.96);
+    }
+
+    .map-label-inner.site-alpha .sub {
+      color: #9ae6c9;
+    }
+
+    @media (max-width: 639px) {
+      .map-label-inner {
+        font-size: 8.5px;
+        padding: 3px 5px;
+        letter-spacing: 0.05em;
+      }
+      .map-label-inner .sub {
+        font-size: 7.5px;
+      }
+    }
+
+    .pin-dot {
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--bg);
+      box-sizing: border-box;
+    }
+
+    .pin-dot.alpha {
+      width: 12px;
+      height: 12px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+    }
+
+    .pin-dot.anchor {
+      background: var(--ink-secondary);
+      box-shadow: 0 0 0 2px rgba(238, 240, 242, 0.16);
+    }
+
+    /* =========================================================================
+       02 // RUNWAY PHYSICS & STOL CALCULATOR
+       ========================================================================= */
+    .physics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .physics-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+      .physics-col-left  { grid-column: span 5; }
+      .physics-col-right { grid-column: span 7; }
+    }
+
+    .panel {
+      border: 1px solid var(--hairline);
+      background: var(--bg-elev);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .panel-head-title { color: var(--ink); font-weight: 500; }
+    .panel-head-meta  { color: var(--meta); font-size: 10px; }
+
+    /* Concept-model notice strip */
+    .model-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(52, 211, 153, 0.045);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+    }
+
+    .btn-reset-link {
+      background: transparent;
+      border: 1px solid var(--hairline-hi);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-reset-link:hover {
+      border-color: var(--emerald);
+      color: var(--ink);
+    }
+
+    /* Reference Matrix Table */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    @media (min-width: 640px) {
+      .matrix-table th,
+      .matrix-table td { padding: 15px 20px; }
+    }
+
+    .matrix-table tr:last-child td { border-bottom: 0; }
+
+    .matrix-table th {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .matrix-table th.col-alpha { color: var(--ink); }
+    .matrix-table td.col-label { color: var(--meta); font-size: 11px; }
+    .matrix-table td.col-bench { color: var(--ink-secondary); }
+    .matrix-table td.col-alpha { color: var(--ink); font-weight: 500; }
+
+    .matrix-note {
+      padding: 14px 20px;
+      border-top: 1px solid var(--hairline);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--meta);
+    }
+
+    /* Elevation SVG container */
+    .elev-stage {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg);
+    }
+
+    .elev-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    #elev-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+    }
+
+    #elev-svg text {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sliders */
+    .controls-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .slider-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .slider-meta label { color: var(--meta); }
+    .slider-meta output {
+      color: var(--ink);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--hairline-hi);
+      outline: none;
+      cursor: pointer;
+      display: block;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      background: var(--ink);
+      border: 2px solid var(--bg);
+      border-radius: 0;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: var(--emerald);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      background: var(--ink);
+      border: 2px solid var(--bg);
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 6px;
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 18px 20px;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 480px) {
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 12px;
+      }
+      .telemetry-strip .tel-rating-cell {
+        grid-column: span 2;
+        padding-top: 10px;
+        border-top: 1px solid var(--hairline);
+      }
+    }
+
+    .tel-label {
+      font-size: 9.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .tel-val {
+      margin-top: 4px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tel-val.rating {
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    .tone-emerald { color: var(--emerald) !important; }
+    .tone-amber   { color: var(--amber) !important; }
+    .tone-danger  { color: var(--danger) !important; }
+
+    .aircraft-bar {
+      padding: 13px 20px;
+      border-top: 1px solid var(--hairline);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--meta);
+    }
+
+    .aircraft-bar strong {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       03 // HISTORICAL MANDATE TIMELINE
+       ========================================================================= */
+    .mandate-lead {
+      max-width: 72ch;
+      margin-bottom: 40px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--meta);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 1px solid var(--hairline-hi);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -33px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      background: var(--bg);
+      border: 1px solid var(--ink-secondary);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+    }
+
+    .timeline-title {
+      margin-top: 5px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .timeline-body {
+      margin-top: 6px;
+      max-width: 66ch;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--meta);
+    }
+
+    /* =========================================================================
+       04 // DUAL-MANDATE MODEL
+       ========================================================================= */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--hairline);
+      border: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 768px) {
+      .dual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .dual-card {
+      background: var(--bg);
+      padding: 28px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .dual-card { padding: 36px; }
+    }
+
+    .dual-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald);
+    }
+
+    .dual-title {
+      margin-top: 10px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .dual-list {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--meta);
+    }
+
+    .dual-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .dual-dash {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       05 // GATED INQUIRY PORTAL
+       ========================================================================= */
+    .inquiry-wrap {
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .inquiry-lead {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--meta);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .track-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 14px;
+      border: 1px solid var(--hairline-hi);
+      background: var(--bg-elev);
+      color: var(--meta);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .track-btn:hover {
+      border-color: var(--ink-secondary);
+      color: var(--ink);
+    }
+
+    .track-btn[aria-pressed="true"] {
+      border-color: var(--emerald);
+      background: var(--emerald-dim);
+      color: var(--ink);
+    }
+
+    .track-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      border: 1px solid var(--muted);
+      background: transparent;
+    }
+
+    .track-btn[aria-pressed="true"] .track-dot {
+      border-color: var(--emerald);
+      background: var(--emerald);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--hairline-hi);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.45;
+      border-radius: 0;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--emerald);
+      background: var(--bg-elev);
+    }
+
+    .field-input[aria-invalid="true"],
+    .field-textarea[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .status-banner {
+      display: none;
+      padding: 14px 16px;
+      border: 1px solid var(--hairline-hi);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .status-banner.is-visible { display: block; }
+
+    .status-banner.is-error {
+      border-color: var(--danger-line);
+      background: var(--danger-dim);
+      color: #fca5a5;
+    }
+
+    .status-banner.is-success {
+      border-color: var(--emerald-line);
+      background: var(--emerald-dim);
+      color: var(--ink);
+    }
+
+    .status-banner-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .status-banner.is-success .status-banner-title { color: var(--emerald); }
+    .status-banner.is-error .status-banner-title   { color: var(--danger); }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 14px 20px;
+      border: 0;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 140ms ease, opacity 140ms ease;
+    }
+
+    .submit-btn:hover { background: #d8dce2; }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .ncnda-notice {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--meta);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 14px;
+      padding: 7px 12px;
+      border: 1px solid var(--hairline-hi);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 140ms ease;
+    }
+
+    .btn-ghost:hover { border-color: var(--emerald); }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      background: var(--bg);
+      padding-block: 36px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--meta);
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-credit a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--hairline-hi);
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+
+    .footer-credit a:hover {
+      color: var(--emerald);
+      text-decoration-color: var(--emerald);
+    }
   </style>
 </head>
 
-<body class="antialiased selection:bg-[#ededed] selection:text-[#08090a]">
+<body>
 
   <!-- FIXED HEADER -->
-  <header class="fixed top-0 left-0 right-0 z-50 border-b border-hairline bg-obsidian/85 backdrop-blur-md">
-    <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
-      <a href="#top" class="flex items-center gap-3 font-mono text-xs tracking-widest uppercase">
-        <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="nav-brand" class="font-semibold text-ink">BALATUKAN AIRPARK</span>
-        <span class="hidden text-slateMeta sm:inline">// SITE ALPHA</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Balatukan Airpark home">
+        <span class="brand-marker" aria-hidden="true"></span>
+        <span id="nav-brand" class="brand-name">BALATUKAN AIRPARK</span>
+        <span class="brand-sector">// SITE ALPHA</span>
       </a>
-      <nav class="hidden items-center gap-7 font-mono text-[11px] tracking-wider uppercase text-slateMeta md:flex" aria-label="Primary">
-        <a href="#corridor" class="hover:text-ink transition-colors">01 Corridor</a>
-        <a href="#physics"  class="hover:text-ink transition-colors">02 Physics</a>
-        <a href="#mandate"  class="hover:text-ink transition-colors">03 Mandate</a>
-        <a href="#model"    class="hover:text-ink transition-colors">04 Model</a>
-        <a href="#syndicate" class="border border-hairline px-3 py-1.5 text-ink hover:border-ink transition-colors">Syndicate</a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#corridor">01 Corridor</a>
+        <a href="#physics">02 Baseline</a>
+        <a href="#mandate">03 Mandate</a>
+        <a href="#model">04 Framework</a>
+        <a href="#syndicate" class="nav-cta">Request Access</a>
       </nav>
+
+      <a href="#syndicate" class="nav-cta nav-mobile-cta">Inquiry</a>
     </div>
   </header>
 
   <main id="top">
 
     <!-- HERO -->
-    <section class="relative flex min-h-screen flex-col justify-center overflow-hidden border-b border-hairline grid-bg pt-14">
-      <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]"
-           xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900"
+    <section class="hero">
+      <svg class="hero-contours" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900"
            preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g fill="none" stroke="#ededed" stroke-width="0.8">
-          <path d="M-100,720 C240,620 480,780 780,580 C1080,380 1260,460 1560,260"/>
-          <path d="M-100,660 C260,540 500,720 800,510 C1100,300 1280,400 1560,190"/>
-          <path d="M-100,600 C280,460 520,660 820,440 C1120,220 1300,340 1560,120"/>
-          <path d="M-100,540 C300,380 540,600 840,370 C1140,140 1320,280 1560,50"/>
-          <path d="M-100,780 C220,700 460,840 760,650 C1060,460 1240,520 1560,330"/>
+        <g fill="none" stroke="#eef0f2" stroke-width="0.75">
+          <path d="M-120,740 C220,640 460,790 770,590 C1080,390 1270,465 1560,255"/>
+          <path d="M-120,675 C245,560 485,725 795,515 C1105,305 1290,400 1560,185"/>
+          <path d="M-120,610 C270,480 510,660 820,445 C1130,230 1310,335 1560,115"/>
+          <path d="M-120,545 C295,400 535,595 845,375 C1155,155 1330,275 1560,45"/>
+          <path d="M-120,805 C200,720 445,850 750,660 C1055,470 1245,530 1560,325"/>
         </g>
       </svg>
 
-      <div class="relative mx-auto w-full max-w-7xl px-6 py-24">
-        <div class="mb-6 flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-widest uppercase text-slateMeta">
-          <span class="border border-hairline bg-surface px-2.5 py-1 text-ink" id="hero-status">PRE-LAUNCH // DOSSIER v2.0</span>
-          <span id="hero-coords">8.77° N, 125.11° E · MT. BALATUKAN</span>
+      <div class="container hero-content">
+        <div class="hero-meta-row">
+          <span class="doc-tag" id="hero-status">DOSSIER V2.0 // PRE-SURVEY</span>
+          <span id="hero-coords">8.77° N, 125.11° E · MT. BALATUKAN MASSIF</span>
         </div>
 
-        <h1 class="max-w-4xl text-4xl font-semibold tracking-tight text-ink sm:text-6xl lg:text-7xl" id="hero-title">
-          BALATUKAN AIRPARK
-        </h1>
-        <p class="mt-6 max-w-2xl text-base leading-relaxed text-slateMeta sm:text-lg" id="hero-subtitle">
-          Northern Mindanao's proposed sovereign STOL airpark, weather-resilient emergency diversion hub, and watershed sanctuary overlooking Gingoog Bay.
+        <h1 class="hero-title" id="hero-title">BALATUKAN AIRPARK</h1>
+
+        <p class="hero-subtitle" id="hero-subtitle">
+          Pre-survey aviation infrastructure briefing for Northern Mindanao — engineered for emergency Search &amp; Rescue (SAR), wildfire monitoring, MedEvac staging, and low-impact eco-aviation strictly outside core protected zones.
         </p>
 
-        <div class="mt-10 flex flex-wrap items-center gap-4">
-          <a href="#corridor"
-             class="inline-flex items-center gap-3 bg-ink px-6 py-3 font-mono text-xs font-medium tracking-widest uppercase text-obsidian hover:bg-neutral-300 transition-colors">
-            View Site Dossier <span aria-hidden="true">↓</span>
-          </a>
-          <a href="#syndicate"
-             class="inline-flex items-center border border-hairline px-6 py-3 font-mono text-xs tracking-widest uppercase text-slateMeta hover:border-ink hover:text-ink transition-colors">
-            Request Briefing
-          </a>
+        <div class="hero-actions">
+          <a href="#corridor" class="btn-primary">Review Dossier <span aria-hidden="true">↓</span></a>
+          <a href="#syndicate" class="btn-secondary">Gated Inquiry</a>
         </div>
 
-        <div class="mt-20 grid grid-cols-2 gap-6 border-t border-hairline pt-8 font-mono text-xs sm:grid-cols-4">
+        <div class="hero-metrics">
           <div>
-            <div class="text-slateMeta uppercase tracking-wider text-[10px]">Corridor Position</div>
-            <div class="mt-1 text-ink font-medium">CDO — Butuan Midpoint</div>
+            <div class="metric-label">Corridor Position</div>
+            <div class="metric-value">CDO — Butuan Midpoint</div>
           </div>
           <div>
-            <div class="text-slateMeta uppercase tracking-wider text-[10px]">Peak Reference</div>
-            <div class="mt-1 text-ink font-medium">2,450 m ASL</div>
+            <div class="metric-label">Massif Peak Ref.</div>
+            <div class="metric-value">2,450 m ASL</div>
           </div>
           <div>
-            <div class="text-slateMeta uppercase tracking-wider text-[10px]">Protected Park</div>
-            <div class="mt-1 text-ink font-medium">8,423 ha + 1,222 ha Buffer</div>
+            <div class="metric-label">Protected Park</div>
+            <div class="metric-value">8,423 ha + 1,222 ha Buffer</div>
           </div>
           <div>
-            <div class="text-slateMeta uppercase tracking-wider text-[10px]">Deployment Status</div>
-            <div class="mt-1 text-emerald-400 font-medium">Site Alpha / Feasibility</div>
+            <div class="metric-label">Program Phase</div>
+            <div class="metric-value accent">Site Alpha · Feasibility</div>
           </div>
         </div>
       </div>
@@ -265,169 +1517,191 @@
 
 
     <!-- 01 // STRATEGIC CORRIDOR -->
-    <section id="corridor" class="border-b border-hairline py-24">
-      <div class="mx-auto max-w-7xl px-6">
-        <div class="mb-12 flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
+    <section id="corridor" class="section">
+      <div class="container">
+        <div class="section-header">
           <div>
-            <div class="font-mono text-xs tracking-widest uppercase text-slateMeta">01 // Strategic Corridor &amp; Coordinates</div>
-            <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Regional Leverage</h2>
+            <div class="section-eyebrow">01 // Strategic Corridor &amp; Spatial Framing</div>
+            <h2 class="section-title">Northern Mindanao Leverage</h2>
           </div>
-          <div class="font-mono text-xs text-slateMeta">MISAMIS ORIENTAL · GINGOOG BAY FLANK</div>
+          <div class="section-ref">MISAMIS ORIENTAL · GINGOOG–MEDINA SECTOR</div>
         </div>
 
-        <div class="grid grid-cols-1 gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-          <div class="bg-obsidian p-6">
-            <div class="font-mono text-[10px] tracking-widest uppercase text-slateMeta">Midpoint Advantage</div>
-            <div class="mt-3 font-mono text-2xl font-semibold text-ink">122 / 74 km</div>
-            <p class="mt-2 text-xs leading-relaxed text-slateMeta">Road distance to Cagayan de Oro (122 km) and Butuan City (74 km) along the northern Mindanao corridor.</p>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <div class="stat-kicker">Midpoint Separation</div>
+            <div class="stat-figure">122 / 74 km</div>
+            <p class="stat-desc">Approximate corridor road distances from the Gingoog flank to Cagayan de Oro (122 km) and Butuan City (74 km).</p>
           </div>
-          <div class="bg-obsidian p-6">
-            <div class="font-mono text-[10px] tracking-widest uppercase text-slateMeta">Elevation Canvas</div>
-            <div class="mt-3 font-mono text-2xl font-semibold text-ink">Lower–Mid Flanks</div>
-            <p class="mt-2 text-xs leading-relaxed text-slateMeta">Targeted below the cloud-locked 2,450 m summit crest to maximize VFR/IFR operational windows.</p>
+          <div class="stat-cell">
+            <div class="stat-kicker">Elevation Envelope</div>
+            <div class="stat-figure">Lower–Mid Flanks</div>
+            <p class="stat-desc">Sited below the cloud-locked 2,450 m summit crest to evaluate practical VFR/PBN operational ceilings.</p>
           </div>
-          <div class="bg-obsidian p-6">
-            <div class="font-mono text-[10px] tracking-widest uppercase text-slateMeta">Boundary Compliance</div>
-            <div class="mt-3 font-mono text-2xl font-semibold text-ink">8,423 ha</div>
-            <p class="mt-2 text-xs leading-relaxed text-slateMeta">Mt. Balatukan Range Natural Park + 1,222 ha buffer zone. Proposed footprint remains strictly outside core protected limits.</p>
+          <div class="stat-cell">
+            <div class="stat-kicker">Statutory Boundary</div>
+            <div class="stat-figure">8,423 ha</div>
+            <p class="stat-desc">Mt. Balatukan Range Natural Park plus 1,222 ha buffer zone. Proposed siting remains strictly outside core protected limits.</p>
           </div>
-          <div class="bg-obsidian p-6">
-            <div class="font-mono text-[10px] tracking-widest uppercase text-slateMeta">Heli-Transfer Radius</div>
-            <div class="mt-3 font-mono text-2xl font-semibold text-ink">~25 min</div>
-            <p class="mt-2 text-xs leading-relaxed text-slateMeta">Direct rotary access linking Cagayan de Oro, Butuan, Camiguin, and Gingoog Bay coastal staging.</p>
+          <div class="stat-cell">
+            <div class="stat-kicker">Rotary Coverage</div>
+            <div class="stat-figure">~25 min</div>
+            <p class="stat-desc">Estimated rotorcraft response radius connecting Cagayan de Oro, Butuan, Camiguin, and Gingoog Bay coastal staging.</p>
           </div>
         </div>
 
-        <!-- LEAFLET MAP -->
-        <div class="mt-8 border border-hairline">
-          <div class="flex flex-col items-start justify-between gap-4 border-b border-hairline bg-surface px-6 py-4 sm:flex-row sm:items-center">
+        <!-- LEAFLET CORRIDOR MAP -->
+        <div class="map-frame">
+          <div class="map-header">
             <div>
-              <div class="font-mono text-[10px] tracking-widest uppercase text-slateMeta">Terrain &amp; Airspace Layer // Interactive</div>
-              <div class="mt-0.5 font-mono text-sm text-ink">CDO — Site Alpha — Butuan Strategic Corridor</div>
+              <div class="stat-kicker">Airspace &amp; Terrain Reference // OpenStreetMap</div>
+              <div class="map-title">RPMY — Site Alpha Sector — RPME Corridor</div>
             </div>
-            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-slateMeta">
-              <span class="inline-block h-1.5 w-3 border border-[#34d399]"></span> Site Alpha
-              <span class="ml-3 inline-block h-1.5 w-3 border border-[#8a8f98]"></span> Anchors
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-swatch alpha"></span> Site Alpha</span>
+              <span class="legend-item"><span class="legend-swatch"></span> Anchors</span>
+              <span class="legend-item"><span class="legend-swatch line"></span> Corridor</span>
             </div>
           </div>
 
-          <div id="corridor-map" style="height:420px;"></div>
+          <div id="corridor-map" role="region" aria-label="Interactive Northern Mindanao corridor map linking Laguindingan, Site Alpha sector, and Butuan"></div>
 
-          <div class="grid grid-cols-3 gap-4 border-t border-hairline bg-surface px-6 py-4 font-mono text-[11px] text-slateMeta">
-            <div>WEST: <span class="text-ink">CDO / Laguindingan Sector</span></div>
-            <div class="text-center">CENTER: <span class="text-emerald-400">Site Alpha / Gingoog Flank</span></div>
-            <div class="text-right">EAST: <span class="text-ink">Butuan / Bancasi Sector</span></div>
+          <div class="map-footer">
+            <div>WEST: <strong>CDO / Laguindingan (RPMY)</strong></div>
+            <div class="mf-center">CENTER: <strong class="alpha">Site Alpha · Gingoog–Medina</strong></div>
+            <div class="mf-right">EAST: <strong>Butuan / Bancasi (RPME)</strong></div>
           </div>
         </div>
 
+        <p class="map-note">
+          Public marker generalized to the Gingoog–Medina sector (8.8240° N, 124.9520° E). Keyless dark-filtered OpenStreetMap basemap. Exact alignment geometry withheld pending NCNDA.
+        </p>
       </div>
     </section>
 
 
-    <!-- 02 // RUNWAY PHYSICS & STOL CALCULATOR -->
-    <section id="physics" class="border-b border-hairline py-24">
-      <div class="mx-auto max-w-7xl px-6">
-        <div class="mb-12 flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
+    <!-- 02 // RUNWAY PHYSICS & STOL BASELINE -->
+    <section id="physics" class="section">
+      <div class="container">
+        <div class="section-header">
           <div>
-            <div class="font-mono text-xs tracking-widest uppercase text-slateMeta">02 // Runway Physics &amp; STOL Calculator</div>
-            <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Benchmark vs. Site Alpha</h2>
+            <div class="section-eyebrow">02 // Preliminary Geometry &amp; STOL Model</div>
+            <h2 class="section-title">Benchmark vs. 1,502 m Baseline</h2>
           </div>
-          <div class="font-mono text-xs text-slateMeta">INTERACTIVE GRADIENT SIMULATOR</div>
+          <div class="section-ref">PRE-SURVEY CONCEPT MODEL · NOT FOR NAVIGATION</div>
         </div>
 
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <!-- Comparison Table -->
-          <div class="lg:col-span-6 border border-hairline bg-surface">
-            <div class="border-b border-hairline px-6 py-4 font-mono text-[11px] tracking-widest uppercase text-slateMeta">
-              Reference Specification Matrix
+        <div class="physics-grid">
+          <!-- Reference Specification Matrix -->
+          <div class="panel physics-col-left">
+            <div class="panel-head">
+              <span class="panel-head-title">Reference Matrix</span>
+              <span class="panel-head-meta">PRELIMINARY</span>
             </div>
-            <div class="divide-y divide-hairline font-mono text-xs">
-              <div class="grid grid-cols-3 px-6 py-3 text-[10px] uppercase tracking-wider text-slateMeta">
-                <div>Metric</div>
-                <div>Lukla (VNLK)</div>
-                <div class="text-ink">Site Alpha (Est.)</div>
-              </div>
-              <div class="grid grid-cols-3 px-6 py-4">
-                <div class="text-slateMeta">Strip Length</div>
-                <div>527 m</div>
-                <div class="text-ink font-medium" id="tbl-length">1502 m</div>
-              </div>
-              <div class="grid grid-cols-3 px-6 py-4">
-                <div class="text-slateMeta">Strip Width</div>
-                <div>20 m</div>
-                <div class="text-ink font-medium">23 m</div>
-              </div>
-              <div class="grid grid-cols-3 px-6 py-4">
-                <div class="text-slateMeta">Elevation</div>
-                <div>2,846 m</div>
-                <div class="text-ink font-medium" id="tbl-elev">1,854 – 1,876 m</div>
-              </div>
-              <div class="grid grid-cols-3 px-6 py-4">
-                <div class="text-slateMeta">Slope Gradient</div>
-                <div>11.7%</div>
-                <div class="text-emerald-400 font-medium" id="tbl-slope">1.46%</div>
-              </div>
-              <div class="grid grid-cols-3 px-6 py-4">
-                <div class="text-slateMeta">Primary Class</div>
-                <div>DHC-6 / Do 228</div>
-                <div class="text-ink font-medium" id="tbl-class">Caravan / Twin Otter</div>
-              </div>
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col">Lukla (VNLK)</th>
+                  <th scope="col" class="col-alpha">Site Alpha</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-label">Strip Length</td>
+                  <td class="col-bench">527 m</td>
+                  <td class="col-alpha" id="tbl-length">1,502 m</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Ref. Width</td>
+                  <td class="col-bench">20 m</td>
+                  <td class="col-alpha">23 m</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Elevation Band</td>
+                  <td class="col-bench">2,846 m</td>
+                  <td class="col-alpha" id="tbl-elev">1,854 – 1,876 m</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Avg. Grade</td>
+                  <td class="col-bench">11.70%</td>
+                  <td class="col-alpha tone-emerald" id="tbl-slope">1.46%</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Ref. Class</td>
+                  <td class="col-bench">DHC-6 / Do 228</td>
+                  <td class="col-alpha" id="tbl-class">STOL / Turboprop</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="matrix-note">
+              Geometric gradient only. Density altitude (~1,865 m ASL), prevailing ridge winds, obstacle limitation surfaces (OLS), LiDAR survey, and CAAP airspace review govern actual operational eligibility.
             </div>
           </div>
 
-          <!-- Interactive Calculator + Live SVG Profile -->
-          <div class="lg:col-span-6 border border-hairline bg-obsidian">
-            <div class="border-b border-hairline px-6 py-4 flex items-center justify-between font-mono text-[11px] tracking-widest uppercase">
-              <span class="text-ink">STOL Slope Calculator</span>
-              <span class="text-slateMeta">LIVE TELEMETRY</span>
+          <!-- Interactive Calculator -->
+          <div class="panel physics-col-right">
+            <div class="panel-head">
+              <span class="panel-head-title">STOL Slope Calculator</span>
+              <span class="panel-head-meta">LIVE TELEMETRY</span>
             </div>
 
-            <div class="border-b border-hairline px-6 py-4 bg-surface">
-              <div class="font-mono text-[10px] uppercase tracking-widest text-slateMeta mb-3">Elevation Cross-Section</div>
-              <svg id="elev-svg" role="img" aria-label="Live elevation profile of the runway cross-section"></svg>
+            <div class="model-notice">
+              <span>PRE-SURVEY CONCEPT MODEL · NOT FOR NAVIGATION.</span>
+              <button type="button" id="reset-calc" class="btn-reset-link">Reset 1,502 m Baseline</button>
             </div>
 
-            <!-- Sliders — values locked to SITE_CONFIG.defaults (1502 / 1876 / 1854) -->
-            <div class="p-6 space-y-6">
-              <div>
-                <div class="mb-2 flex justify-between font-mono text-xs">
-                  <label for="calc-length" class="text-slateMeta">Runway Length (m)</label>
-                  <span class="text-ink" id="val-length">1502 m</span>
-                </div>
-                <input id="calc-length" type="range" min="450" max="1500" step="10" value="1502" class="w-full" aria-label="Runway length" />
+            <div class="elev-stage">
+              <div class="elev-caption">
+                <span>Elevation Cross-Section (Generalized Profile)</span>
+                <span id="svg-scale-note">VS. 11.7% VNLK REF</span>
               </div>
+              <svg id="elev-svg" viewBox="0 0 520 148" role="img" aria-label="Generalized elevation cross-section showing ridge slope compared against Lukla 11.7% reference"></svg>
+            </div>
+
+            <div class="controls-body">
               <div>
-                <div class="mb-2 flex justify-between font-mono text-xs">
-                  <label for="calc-high" class="text-slateMeta">High-End Elevation (m ASL)</label>
-                  <span class="text-ink" id="val-high">1876 m</span>
+                <div class="slider-meta">
+                  <label for="calc-length">Runway Length (m)</label>
+                  <output id="val-length" for="calc-length">1,502 m</output>
                 </div>
-                <input id="calc-high" type="range" min="300" max="2000" step="5" value="1876" class="w-full" aria-label="High-end elevation" />
+                <input id="calc-length" type="range" min="450" max="1800" step="1" value="1502" />
               </div>
+
               <div>
-                <div class="mb-2 flex justify-between font-mono text-xs">
-                  <label for="calc-low" class="text-slateMeta">Low-End Elevation (m ASL)</label>
-                  <span class="text-ink" id="val-low">1854 m</span>
+                <div class="slider-meta">
+                  <label for="calc-high">High-End Elevation (m ASL)</label>
+                  <output id="val-high" for="calc-high">1,876 m</output>
                 </div>
-                <input id="calc-low" type="range" min="200" max="1900" step="5" value="1854" class="w-full" aria-label="Low-end elevation" />
+                <input id="calc-high" type="range" min="300" max="2100" step="1" value="1876" />
+              </div>
+
+              <div>
+                <div class="slider-meta">
+                  <label for="calc-low">Low-End Elevation (m ASL)</label>
+                  <output id="val-low" for="calc-low">1,854 m</output>
+                </div>
+                <input id="calc-low" type="range" min="200" max="2000" step="1" value="1854" />
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-4 border-t border-hairline px-6 py-5 font-mono">
+            <div class="telemetry-strip">
               <div>
-                <div class="text-[10px] uppercase tracking-wider text-slateMeta">Elevation Drop</div>
-                <div class="mt-1 text-xl font-semibold text-ink" id="out-drop">22 m</div>
+                <div class="tel-label">Elevation Drop</div>
+                <div class="tel-val" id="out-drop">22 m</div>
               </div>
               <div>
-                <div class="text-[10px] uppercase tracking-wider text-slateMeta">Slope Gradient</div>
-                <div class="mt-1 text-xl font-semibold text-emerald-400" id="out-slope">1.46%</div>
+                <div class="tel-label">Avg. Grade</div>
+                <div class="tel-val tone-emerald" id="out-slope">1.46%</div>
               </div>
-              <div>
-                <div class="text-[10px] uppercase tracking-wider text-slateMeta">Profile Rating</div>
-                <div class="mt-1 text-sm font-semibold text-ink" id="out-rating">STOL OPTIMAL</div>
+              <div class="tel-rating-cell">
+                <div class="tel-label">Geometric Band</div>
+                <div class="tel-val rating" id="out-rating">LOW-GRADE STOL</div>
               </div>
             </div>
-            <div class="border-t border-hairline px-6 py-4 font-mono text-[11px] text-slateMeta" id="out-aircraft">
-              Eligible Class: Cessna 208B Grand Caravan, DHC-6 Twin Otter, Dornier 228
+
+            <div class="aircraft-bar" id="out-aircraft">
+              <strong>Indicative Class:</strong> Cessna 208B Grand Caravan, DHC-6 Twin Otter, Pilatus PC-12, King Air 350 (subject to density-altitude &amp; survey validation).
             </div>
           </div>
         </div>
@@ -436,152 +1710,163 @@
 
 
     <!-- 03 // SAFETY, RESILIENCE & HISTORICAL MANDATE -->
-    <section id="mandate" class="border-b border-hairline py-24">
-      <div class="mx-auto max-w-7xl px-6">
-        <div class="mb-12 flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
+    <section id="mandate" class="section">
+      <div class="container">
+        <div class="section-header">
           <div>
-            <div class="font-mono text-xs tracking-widest uppercase text-slateMeta">03 // Safety, Resilience &amp; Historical Mandate</div>
-            <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Closing the Corridor Blind Spot</h2>
+            <div class="section-eyebrow">03 // Safety, Resilience &amp; Historical Mandate</div>
+            <h2 class="section-title">Closing the Corridor Blind Spot</h2>
           </div>
-          <div class="font-mono text-xs text-slateMeta">FEB 01–02 HISTORICAL WINDOW (1997–1999)</div>
+          <div class="section-ref">FEB 01–02 RECORD (1997–1999)</div>
         </div>
 
-        <p class="mb-12 max-w-3xl text-sm leading-relaxed text-slateMeta">
-          Three consecutive aviation tragedies struck the Cagayan de Oro–Butuan mountain corridor inside the same 48-hour calendar window across 1997, 1998, and 1999. Balatukan Airpark is engineered not merely as private aviation, but as modern GPS/IFR-capable emergency diversion, medevac, and rapid Search &amp; Rescue (SAR) staging infrastructure.
+        <p class="mandate-lead">
+          Three fatal aviation accidents occurred along the Cagayan de Oro–Butuan mountain corridor within the same 48-hour calendar window across 1997, 1998, and 1999. Site Alpha is framed primarily as resilience infrastructure: proposed GNSS/PBN-aligned emergency diversion capability, MedEvac staging, aerial wildfire monitoring, and rapid Search &amp; Rescue (SAR) coordination between coastal hubs.
         </p>
 
-        <div class="relative border-l border-hairline pl-8 space-y-10">
-          <div class="relative">
-            <span class="absolute -left-[37px] top-1.5 h-2.5 w-2.5 border border-ink bg-obsidian"></span>
-            <div class="font-mono text-xs text-ink">FEB 01, 1997 // RP-C1500</div>
-            <div class="mt-1 text-base font-medium text-ink">Airspan Cessna 500 Citation I — Mt. Balatukan</div>
-            <p class="mt-1 max-w-2xl text-xs leading-relaxed text-slateMeta">Positioning flight from Cagayan de Oro to Butuan City struck the slope of Mt. Balatukan while climbing toward 8,000 ft in reduced visibility. Both pilots lost.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-date">FEB 01, 1997 // RP-C1500</div>
+            <h3 class="timeline-title">Airspan Cessna 500 Citation I — Mt. Balatukan</h3>
+            <p class="timeline-body">Positioning flight from Cagayan de Oro to Butuan City impacted the slope of Mt. Balatukan while climbing toward 8,000 ft in reduced visibility. Both crew members lost.</p>
           </div>
-          <div class="relative">
-            <span class="absolute -left-[37px] top-1.5 h-2.5 w-2.5 border border-ink bg-obsidian"></span>
-            <div class="font-mono text-xs text-ink">FEB 02, 1998 // FLIGHT 387</div>
-            <div class="mt-1 text-base font-medium text-ink">Cebu Pacific Flight 387 (DC-9) — Mt. Sumagaya</div>
-            <p class="mt-1 max-w-2xl text-xs leading-relaxed text-slateMeta">Commercial airliner operating Manila to Cagayan de Oro impacted the neighboring ridge in low cloud cover, underscoring the corridor's severe weather ceiling hazards.</p>
+          <div class="timeline-item">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-date">FEB 02, 1998 // FLIGHT 387</div>
+            <h3 class="timeline-title">Cebu Pacific Flight 387 (DC-9) — Mt. Sumagaya</h3>
+            <p class="timeline-body">Scheduled commercial service from Manila to Cagayan de Oro impacted the neighboring ridge under low cloud cover, underscoring severe terrain and weather-ceiling exposure along the corridor.</p>
           </div>
-          <div class="relative">
-            <span class="absolute -left-[37px] top-1.5 h-2.5 w-2.5 border border-ink bg-obsidian"></span>
-            <div class="font-mono text-xs text-ink">FEB 01, 1999 // RECOVERED JUN 2004</div>
-            <div class="mt-1 text-base font-medium text-ink">Light Cessna Aircraft — Mt. Balatukan</div>
-            <p class="mt-1 max-w-2xl text-xs leading-relaxed text-slateMeta">Flying Butuan to Cagayan de Oro for refueling, the aircraft went down roughly 30 km northeast of Gingoog City. Undiscovered for more than five years due to zero local SAR staging.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 04 // THE DUAL-ENGINE MODEL -->
-    <section id="model" class="border-b border-hairline py-24">
-      <div class="mx-auto max-w-7xl px-6">
-        <div class="mb-12 border-b border-hairline pb-6">
-          <div class="font-mono text-xs tracking-widest uppercase text-slateMeta">04 // The Dual-Engine Model</div>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Aviation Capital Meets Watershed Stewardship</h2>
-        </div>
-        <div class="grid grid-cols-1 gap-px bg-hairline md:grid-cols-2">
-          <div class="bg-obsidian p-8 sm:p-10">
-            <div class="font-mono text-[10px] tracking-widest uppercase text-slateMeta">Engine A</div>
-            <h3 class="mt-2 text-xl font-semibold text-ink">Aviation &amp; Summit Enclave</h3>
-            <ul class="mt-6 space-y-3 font-mono text-xs text-slateMeta">
-              <li class="flex items-start gap-3"><span class="text-ink">—</span> Private STOL strip &amp; all-weather rotary pads</li>
-              <li class="flex items-start gap-3"><span class="text-ink">—</span> Sovereign hangar leases &amp; executive club memberships</li>
-              <li class="flex items-start gap-3"><span class="text-ink">—</span> Low-density cliffside sanctuary architecture</li>
-              <li class="flex items-start gap-3"><span class="text-ink">—</span> Rapid emergency diversion &amp; medevac staging</li>
-            </ul>
-          </div>
-          <div class="bg-obsidian p-8 sm:p-10">
-            <div class="font-mono text-[10px] tracking-widest uppercase text-slateMeta">Engine B</div>
-            <h3 class="mt-2 text-xl font-semibold text-ink">Watershed &amp; Reforestation Endowment</h3>
-            <ul class="mt-6 space-y-3 font-mono text-xs text-slateMeta">
-              <li class="flex items-start gap-3"><span class="text-ink">—</span> Fixed percentage of landing fees &amp; ground leases allocated to conservation</li>
-              <li class="flex items-start gap-3"><span class="text-ink">—</span> Strict protection outside the 8,423 ha Natural Park boundary</li>
-              <li class="flex items-start gap-3"><span class="text-ink">—</span> Upland native-species reforestation &amp; ridge monitoring</li>
-              <li class="flex items-start gap-3"><span class="text-ink">—</span> Long-term alignment with local communities &amp; watershed resilience</li>
-            </ul>
+          <div class="timeline-item">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-date">FEB 01, 1999 // RECOVERED JUN 2004</div>
+            <h3 class="timeline-title">Light Cessna Aircraft — Mt. Balatukan</h3>
+            <p class="timeline-body">En route from Butuan to Cagayan de Oro for refueling, the aircraft went down roughly 30 km northeast of Gingoog City and remained unlocated for over five years without local upland SAR staging.</p>
           </div>
         </div>
       </div>
     </section>
 
 
-    <!-- 05 // FOUNDING SYNDICATE PORTAL -->
-    <section id="syndicate" class="py-24">
-      <div class="mx-auto max-w-3xl px-6">
-        <div class="mb-10 border-b border-hairline pb-6">
-          <div class="font-mono text-xs tracking-widest uppercase text-slateMeta">05 // Founding Syndicate Portal</div>
-          <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Gated Inquiry</h2>
-          <p class="mt-2 text-xs text-slateMeta">Select your alignment track to log early dossier access. Zero spam. Direct founder review.</p>
+    <!-- 04 // DUAL-MANDATE FRAMEWORK -->
+    <section id="model" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">04 // Dual-Mandate Framework</div>
+            <h2 class="section-title">Civic Utility &amp; Conservation Alignment</h2>
+          </div>
+          <div class="section-ref">LOW-IMPACT INFRASTRUCTURE</div>
         </div>
 
-        <form id="syndicate-form" class="space-y-6" novalidate>
-          <div>
-            <div class="mb-3 font-mono text-[10px] uppercase tracking-widest text-slateMeta">Select Track</div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3" role="group" aria-label="Inquiry track" id="track-group">
-              <button type="button" data-track="Upland Landowner"
-                class="track-btn border border-ink bg-surface px-4 py-3 font-mono text-xs text-ink transition-colors"
-                aria-pressed="true">
-                Upland Landowner
-              </button>
-              <button type="button" data-track="Civil / Aviation Engineer"
-                class="track-btn border border-hairline bg-obsidian px-4 py-3 font-mono text-xs text-slateMeta hover:border-ink hover:text-ink transition-colors"
-                aria-pressed="false">
-                Civil / Aviation Engineer
-              </button>
-              <button type="button" data-track="Strategic Capital"
-                class="track-btn border border-hairline bg-obsidian px-4 py-3 font-mono text-xs text-slateMeta hover:border-ink hover:text-ink transition-colors"
-                aria-pressed="false">
-                Strategic Capital
-              </button>
-            </div>
-            <input type="hidden" id="selected-track" value="Upland Landowner" />
+        <div class="dual-grid">
+          <div class="dual-card">
+            <div class="dual-kicker">Mandate A // Operational Utility</div>
+            <h3 class="dual-title">Emergency &amp; Eco-Aviation Gateway</h3>
+            <ul class="dual-list">
+              <li><span class="dual-dash" aria-hidden="true">—</span><span>Low-impact STOL strip concept paired with dedicated rotary staging pads</span></li>
+              <li><span class="dual-dash" aria-hidden="true">—</span><span>Rapid Emergency SAR dispatch, MedEvac transfer, and aerial wildfire observation</span></li>
+              <li><span class="dual-dash" aria-hidden="true">—</span><span>Regional weather-diversion buffer serving the CDO–Butuan mountain corridor</span></li>
+              <li><span class="dual-dash" aria-hidden="true">—</span><span>Controlled, low-frequency eco-aviation access minimizing acoustic and ground disturbance</span></li>
+            </ul>
           </div>
 
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label for="inq-name" class="mb-2 block font-mono text-[10px] uppercase tracking-widest text-slateMeta">Full Name</label>
-              <input id="inq-name" type="text" required placeholder="Name"
-                class="w-full border border-hairline bg-surface px-4 py-3 text-sm text-ink placeholder:text-neutral-600 focus:border-ink focus:outline-none" />
-            </div>
-            <div>
-              <label for="inq-email" class="mb-2 block font-mono text-[10px] uppercase tracking-widest text-slateMeta">Email / Contact</label>
-              <input id="inq-email" type="email" required placeholder="name@domain.com"
-                class="w-full border border-hairline bg-surface px-4 py-3 text-sm text-ink placeholder:text-neutral-600 focus:border-ink focus:outline-none" />
-            </div>
+          <div class="dual-card">
+            <div class="dual-kicker">Mandate B // Ecological Governance</div>
+            <h3 class="dual-title">Watershed &amp; Buffer Stewardship</h3>
+            <ul class="dual-list">
+              <li><span class="dual-dash" aria-hidden="true">—</span><span>All infrastructure concepts constrained strictly outside the 8,423 ha Natural Park core</span></li>
+              <li><span class="dual-dash" aria-hidden="true">—</span><span>Dedicated allocation of operational user fees toward watershed protection endowment</span></li>
+              <li><span class="dual-dash" aria-hidden="true">—</span><span>Support for native-species reforestation and ridge-line wildfire early warning</span></li>
+              <li><span class="dual-dash" aria-hidden="true">—</span><span>Structured stakeholder alignment with DENR, LGUs, CAAP, and upland host communities</span></li>
+            </ul>
           </div>
-
-          <div>
-            <label for="inq-org" class="mb-2 block font-mono text-[10px] uppercase tracking-widest text-slateMeta">Organization / Location</label>
-            <input id="inq-org" type="text" placeholder="Company, firm, or municipality"
-              class="w-full border border-hairline bg-surface px-4 py-3 text-sm text-ink placeholder:text-neutral-600 focus:border-ink focus:outline-none" />
-          </div>
-
-          <div>
-            <label for="inq-note" class="mb-2 block font-mono text-[10px] uppercase tracking-widest text-slateMeta">Brief Note</label>
-            <textarea id="inq-note" rows="3" placeholder="Relevant capability, land parcel context, or inquiry."
-              class="w-full border border-hairline bg-surface px-4 py-3 text-sm text-ink placeholder:text-neutral-600 focus:border-ink focus:outline-none"></textarea>
-          </div>
-
-          <div id="form-error" class="hidden border border-red-500/40 bg-red-950/20 p-4 font-mono text-xs text-red-400"></div>
-
-          <button type="submit" id="form-submit"
-            class="w-full bg-ink py-3.5 font-mono text-xs font-medium tracking-widest uppercase text-obsidian hover:bg-neutral-300 transition-colors">
-            Log Dossier Access
-          </button>
-        </form>
-
-        <div id="form-confirmation" class="hidden border border-emerald-500/40 bg-emerald-950/20 p-6 font-mono text-xs">
-          <div class="text-emerald-400 font-semibold tracking-widest uppercase">DOSSIER ACCESS LOGGED</div>
-          <p class="mt-2 text-slateMeta">Your inquiry for <span id="confirm-track" class="text-ink"></span> has been recorded for Site Alpha review.</p>
-          <p id="confirm-dev-note" class="mt-1 text-neutral-600 hidden">[dev] No endpoint configured — submission logged to console only.</p>
-          <button type="button" id="reset-form"
-            class="mt-4 border border-hairline px-3 py-1.5 text-[10px] uppercase tracking-widest text-ink hover:border-ink">
-            Submit Another
-          </button>
         </div>
+      </div>
+    </section>
 
+
+    <!-- 05 // GATED INQUIRY PORTAL -->
+    <section id="syndicate" class="section no-border">
+      <div class="container">
+        <div class="inquiry-wrap">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">05 // Controlled Data-Room Access</div>
+              <h2 class="section-title">Gated Inquiry</h2>
+              <p class="inquiry-lead">Select your stakeholder category to request preliminary briefing materials or initiate technical diligence. All submissions undergo direct review.</p>
+            </div>
+          </div>
+
+          <form id="inquiry-form" class="form-stack" action="https://formspree.io/f/xnpvlova" method="POST" novalidate>
+            <div>
+              <span class="field-label" id="category-group-label">Stakeholder Category</span>
+              <div class="track-grid" role="group" aria-labelledby="category-group-label" id="track-group">
+                <button type="button" class="track-btn" data-category="Upland Landowner" aria-pressed="true">
+                  <span>Upland Landowner</span>
+                  <span class="track-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="track-btn" data-category="Civil / Aviation Engineer" aria-pressed="false">
+                  <span>Civil / Aviation Engineer</span>
+                  <span class="track-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="track-btn" data-category="Institutional Capital" aria-pressed="false">
+                  <span>Institutional Capital</span>
+                  <span class="track-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="track-btn" data-category="Public Agency / Conservation" aria-pressed="false">
+                  <span>Public Agency / Conservation</span>
+                  <span class="track-dot" aria-hidden="true"></span>
+                </button>
+              </div>
+              <input type="hidden" id="inq-category" name="category" value="Upland Landowner" />
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="inq-name" class="field-label">Full Name *</label>
+                <input id="inq-name" name="name" type="text" required autocomplete="name"
+                       placeholder="Full name" class="field-input" />
+              </div>
+              <div>
+                <label for="inq-email" class="field-label">Email Address *</label>
+                <input id="inq-email" name="email" type="email" required autocomplete="email"
+                       placeholder="name@organization.org" class="field-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="inq-org" class="field-label">Organization / Jurisdiction</label>
+              <input id="inq-org" name="organization" type="text" autocomplete="organization"
+                     placeholder="Agency, engineering firm, capital group, or municipality" class="field-input" />
+            </div>
+
+            <div>
+              <label for="inq-notes" class="field-label">Briefing Context / Notes</label>
+              <textarea id="inq-notes" name="notes" rows="4"
+                        placeholder="Relevant scope, parcel context, technical specialization, or inquiry summary."
+                        class="field-textarea"></textarea>
+            </div>
+
+            <div id="form-status-error" class="status-banner is-error" role="alert" aria-live="assertive">
+              <div class="status-banner-title">Submission Error</div>
+              <div id="form-error-text"></div>
+            </div>
+
+            <div>
+              <button type="submit" id="form-submit" class="submit-btn">Submit Controlled Inquiry</button>
+              <p class="ncnda-notice">
+                Exact THR-A/THR-B coordinates and elevation profiles are released strictly under executed NCNDA.
+              </p>
+            </div>
+          </form>
+
+          <div id="form-status-success" class="status-banner is-success" role="status" aria-live="polite">
+            <div class="status-banner-title">Inquiry Logged</div>
+            <p id="form-success-text"></p>
+            <button type="button" id="reset-form" class="btn-ghost">Submit Another Inquiry</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -589,14 +1874,11 @@
 
 
   <!-- FOOTER -->
-  <footer class="border-t border-hairline bg-obsidian py-10">
-    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-6 font-mono text-[11px] text-slateMeta sm:flex-row sm:items-center">
-      <div>
-        <span class="text-ink" id="footer-brand">BALATUKAN AIRPARK</span> · Pre-Launch Feasibility Dossier
-      </div>
-      <div>
-        Architected by <a id="footer-architect" href="https://louiewood.com" target="_blank" rel="noopener noreferrer"
-          class="text-ink underline underline-offset-4 hover:text-neutral-300">LOUIEWOOD</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>BALATUKAN AIRPARK · Site Alpha Dossier V2.0</div>
+      <div class="footer-credit">
+        Concept, corridor framing, and digital infrastructure architected by <a id="footer-architect" href="https://louiewood.com" target="_blank" rel="noopener noreferrer">LOUIEWOOD</a> (2026).
       </div>
     </div>
   </footer>
@@ -607,93 +1889,79 @@
 
   <script>
   // =========================================================================
-  // SITE_CONFIG — single source of truth (Dossier V2.0 lock)
+  // SITE_CONFIG — Single Source of Truth (Dossier V2.0)
   // =========================================================================
   const SITE_CONFIG = {
-    brandName:    "BALATUKAN AIRPARK",
-    codename:     "SITE ALPHA",
-    statusBadge:  "PRE-LAUNCH // DOSSIER v2.0",
-    coordinates:  "8.77° N, 125.11° E · MT. BALATUKAN",
-    subtitle:     "Northern Mindanao's proposed sovereign STOL airpark, weather-resilient emergency diversion hub, and watershed sanctuary overlooking Gingoog Bay.",
-    architectName:"LOUIEWOOD",
-    architectUrl: "https://louiewood.com",
+    brandName:     "BALATUKAN AIRPARK",
+    statusBadge:   "DOSSIER V2.0 // PRE-SURVEY",
+    coordinates:   "8.77° N, 125.11° E · MT. BALATUKAN MASSIF",
+    architectName: "LOUIEWOOD",
+    architectUrl:  "https://louiewood.com",
+    formEndpoint:  "https://formspree.io/f/xnpvlova",
 
-    // Generalized Site Alpha pin — exact THR-A / THR-B GPS gated behind NCNDA
+    // Generalized Site Alpha sector pin — exact THR-A/THR-B coordinates gated under NCNDA
     map: {
-      siteAlpha: {
-        lat: 8.8240,
-        lng: 124.9520,
-        label: "SITE ALPHA SECTOR",
-        sub: "Gingoog–Medina Flank · Pre-Survey"
-      },
       cdo: {
         lat: 8.6122,
         lng: 124.4565,
         label: "CDO / LAGUINDINGAN",
-        sub: "West Anchor (RPMY)"
+        sub: "RPMY · West Anchor"
+      },
+      siteAlpha: {
+        lat: 8.8240,
+        lng: 124.9520,
+        label: "SITE ALPHA SECTOR",
+        sub: "Gingoog–Medina · Pre-Survey"
       },
       butuan: {
         lat: 8.9512,
         lng: 125.4780,
         label: "BUTUAN / BANCASI",
-        sub: "East Anchor (RPME)"
+        sub: "RPME · East Anchor"
       }
     },
 
-    // STOL Slope Calculator defaults locked to 1,502 m ridge profile
-    // (1,876 m high end / 1,854 m low end, ~1.46% avg grade)
+    // Locked 1,502 m ridge concept baseline (~1.46% avg grade)
     defaults: {
       runwayLength: 1502,
       highElev:     1876,
       lowElev:      1854
-    },
-
-    // Formspree production endpoint
-    formEndpoint: "https://formspree.io/f/xnpvlova"
+    }
   };
 
-  // ── Hydrate brand strings ──────────────────────────────────────────────────
-  document.getElementById('nav-brand').textContent    = SITE_CONFIG.brandName;
-  document.getElementById('hero-title').textContent   = SITE_CONFIG.brandName;
-  document.getElementById('hero-status').textContent  = SITE_CONFIG.statusBadge;
-  document.getElementById('hero-coords').textContent  = SITE_CONFIG.coordinates;
-  document.getElementById('hero-subtitle').textContent= SITE_CONFIG.subtitle;
-  document.getElementById('footer-brand').textContent = SITE_CONFIG.brandName;
+  // Hydrate key header/footer references
+  document.getElementById('nav-brand').textContent   = SITE_CONFIG.brandName;
+  document.getElementById('hero-status').textContent = SITE_CONFIG.statusBadge;
+  document.getElementById('hero-coords').textContent = SITE_CONFIG.coordinates;
+  document.getElementById('hero-title').textContent  = SITE_CONFIG.brandName;
   const archLink = document.getElementById('footer-architect');
   archLink.textContent = SITE_CONFIG.architectName;
   archLink.href        = SITE_CONFIG.architectUrl;
 
 
   // =========================================================================
-  // 01 // LEAFLET CORRIDOR MAP — snippet integration (permanent tooltips,
-  //      keyless OSM, generalized Site Alpha pin, clean anchor labels)
+  // 01 // LEAFLET CORRIDOR MAP (Keyless OSM + Permanent Non-Overlapping Labels)
   // =========================================================================
-  (function initMap() {
-    const { siteAlpha, cdo, butuan } = SITE_CONFIG.map;
+  (function initCorridorMap() {
+    if (typeof L === 'undefined') return;
+
+    const { cdo, siteAlpha, butuan } = SITE_CONFIG.map;
 
     const map = L.map('corridor-map', {
-      center: [8.82, 124.95],
-      zoom:   9,
+      center: [8.80, 124.96],
+      zoom: 9,
       zoomControl: true,
       scrollWheelZoom: false,
       attributionControl: true
     });
 
-    // $0 keyless dark-filtered OSM layer (CSS filter on .leaflet-tile-pane)
+    // Keyless OpenStreetMap standard tiles darkened via CSS filter on .leaflet-tile-pane
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+      maxZoom: 18
     }).addTo(map);
 
-    const dotIcon = (color) =>
-      L.divIcon({
-        className: '',
-        html: `<div style="width:10px;height:10px;background:${color};border:2px solid #090a0c;box-shadow:0 0 12px ${color};"></div>`,
-        iconSize: [10, 10],
-        iconAnchor: [5, 5]
-      });
-
-    const corridor = L.polyline(
+    const corridorLine = L.polyline(
       [
         [cdo.lat, cdo.lng],
         [siteAlpha.lat, siteAlpha.lng],
@@ -702,290 +1970,406 @@
       {
         color: '#34d399',
         weight: 1.5,
-        opacity: 0.7,
+        opacity: 0.78,
         dashArray: '6 6'
       }
     ).addTo(map);
 
-    function addAnchor(point, color, isSite, direction = 'top', offsetY = -8) {
-      const marker = L.marker([point.lat, point.lng], { icon: dotIcon(color) }).addTo(map);
+    function createPinIcon(isAlpha) {
+      const size = isAlpha ? 12 : 10;
+      const half = size / 2;
+      return L.divIcon({
+        className: '',
+        html: `<div class="pin-dot ${isAlpha ? 'alpha' : 'anchor'}"></div>`,
+        iconSize: [size, size],
+        iconAnchor: [half, half],
+        tooltipAnchor: [0, 0]
+      });
+    }
+
+    function addAnchor(point, isAlpha, direction, offset) {
+      const marker = L.marker([point.lat, point.lng], {
+        icon: createPinIcon(isAlpha),
+        zIndexOffset: isAlpha ? 300 : 100
+      }).addTo(map);
+
+      const coordText = `${point.lat.toFixed(4)}° N, ${point.lng.toFixed(4)}° E`;
       marker.bindTooltip(
-        `<div class="map-label-inner${isSite ? ' site-alpha' : ''}">` +
-          `${point.label}<br><span style="font-size:9px;opacity:.65;">${point.sub}</span>` +
+        `<div class="map-label-inner${isAlpha ? ' site-alpha' : ''}">` +
+          `${point.label}` +
+          `<span class="sub">${point.sub}</span>` +
         `</div>`,
-        { permanent: true, direction, offset: [0, offsetY], className: 'map-label' }
+        {
+          permanent: true,
+          direction,
+          offset,
+          className: 'map-label',
+          opacity: 1
+        }
+      );
+
+      marker.bindPopup(
+        `<strong>${point.label}</strong><br>` +
+        `${point.sub}<br>` +
+        `<span style="color:#8a929e">${coordText}${isAlpha ? ' (generalized)' : ''}</span>`
       );
       return marker;
     }
 
-    addAnchor(cdo,       '#8a8f98', false, 'bottom', 10);
-    addAnchor(siteAlpha, '#34d399', true,  'top',   -10);
-    addAnchor(butuan,    '#8a8f98', false, 'top',   -10);
+    const cdoMarker    = addAnchor(cdo,       false, 'top',    [0, -14]);
+    const alphaMarker  = addAnchor(siteAlpha, true,  'bottom', [0,  14]);
+    const butuanMarker = addAnchor(butuan,    false, 'top',    [0, -14]);
 
-    map.fitBounds(corridor.getBounds(), { padding: [52, 52] });
+    function layoutTooltipsAndBounds() {
+      const isNarrow = window.innerWidth < 640;
+
+      // Adjust placement to guarantee zero edge clipping and zero overlap across viewports
+      cdoMarker.getTooltip().options.direction    = isNarrow ? 'bottom' : 'top';
+      cdoMarker.getTooltip().options.offset       = isNarrow ? [34, 14] : [18, -14];
+
+      alphaMarker.getTooltip().options.direction  = 'bottom';
+      alphaMarker.getTooltip().options.offset     = [0, 14];
+
+      butuanMarker.getTooltip().options.direction = isNarrow ? 'top' : 'top';
+      butuanMarker.getTooltip().options.offset    = isNarrow ? [-30, -14] : [-18, -14];
+
+      map.fitBounds(corridorLine.getBounds(), {
+        paddingTopLeft:     isNarrow ? [38, 46] : [80, 62],
+        paddingBottomRight: isNarrow ? [38, 48] : [80, 64],
+        maxZoom: isNarrow ? 8 : 9,
+        animate: false
+      });
+
+      [cdoMarker, alphaMarker, butuanMarker].forEach(m => {
+        if (m.getTooltip()) m.getTooltip().update();
+      });
+    }
+
+    layoutTooltipsAndBounds();
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        map.invalidateSize();
+        layoutTooltipsAndBounds();
+      }, 160);
+    });
   })();
 
 
   // =========================================================================
-  // 02 // STOL SLOPE CALCULATOR + LIVE ELEVATION SVG
+  // 02 // STOL SLOPE CALCULATOR + GENERALIZED ELEVATION SVG
   // =========================================================================
   const lenInput  = document.getElementById('calc-length');
   const highInput = document.getElementById('calc-high');
   const lowInput  = document.getElementById('calc-low');
   const elevSVG   = document.getElementById('elev-svg');
 
-  // Lock slider values to SITE_CONFIG.defaults on load
-  lenInput.value  = SITE_CONFIG.defaults.runwayLength;
-  highInput.value = SITE_CONFIG.defaults.highElev;
-  lowInput.value  = SITE_CONFIG.defaults.lowElev;
-
-  const SVG_W = 480, SVG_H = 110;
-  const PAD_L = 48, PAD_R = 16, PAD_T = 12, PAD_B = 28;
+  const SVG_W = 520, SVG_H = 148;
+  const PAD_L = 56, PAD_R = 26, PAD_T = 22, PAD_B = 34;
   const PLOT_W = SVG_W - PAD_L - PAD_R;
   const PLOT_H = SVG_H - PAD_T - PAD_B;
-  const LUKLA_PCT = 11.7;
+  const LUKLA_GRADE = 0.117; // 11.7% VNLK reference
 
-  function buildElevSVG(length, highElev, lowElev, slope) {
-    const drop = highElev - lowElev;
-    const elevMin = Math.min(lowElev, highElev) - 20;
-    const elevMax = Math.max(lowElev, highElev) + 40;
-    const elevRange = elevMax - elevMin;
+  function fmtInt(n) {
+    return Math.round(n).toLocaleString('en-US');
+  }
 
-    function toY(e) {
-      return PAD_T + PLOT_H - ((e - elevMin) / elevRange) * PLOT_H;
-    }
+  function renderElevSVG(length, highElev, lowElev, slopePct) {
+    const elevMin = Math.min(lowElev, highElev) - 18;
+    const elevMax = Math.max(lowElev, highElev) + 32;
+    const elevRange = Math.max(1, elevMax - elevMin);
 
-    const x0 = PAD_L, x1 = PAD_L + PLOT_W;
+    const toY = (e) => PAD_T + PLOT_H - ((e - elevMin) / elevRange) * PLOT_H;
+
+    const x0 = PAD_L;
+    const x1 = PAD_L + PLOT_W;
+    const yBottom = PAD_T + PLOT_H;
     const yHigh = toY(highElev);
     const yLow  = toY(lowElev);
-    const luklaHigh = lowElev + (LUKLA_PCT / 100) * length;
-    const yLukla = toY(luklaHigh);
-    const groundPts =
-      `${x0},${yHigh} ${x1},${yLow} ${x1},${SVG_H - PAD_B} ${x0},${SVG_H - PAD_B}`;
+
+    // Lukla 11.7% reference line anchored at low end, clipped cleanly inside plot frame
+    const luklaHighElev = lowElev + LUKLA_GRADE * length;
+    const luklaOffScale = luklaHighElev > elevMax;
+    const luklaStartX = luklaOffScale
+      ? x1 - ((elevMax - lowElev) / (LUKLA_GRADE * length)) * PLOT_W
+      : x0;
+    const luklaStartY = luklaOffScale ? PAD_T : toY(luklaHighElev);
 
     let slopeHex = '#34d399';
-    if (slope > 12)      slopeHex = '#f87171';
-    else if (slope > 8.5) slopeHex = '#fbbf24';
+    if (slopePct > 12)       slopeHex = '#f87171';
+    else if (slopePct > 8.5) slopeHex = '#fbbf24';
 
     const xMid = (x0 + x1) / 2;
-    const yMid = (yHigh + yLow) / 2 - 10;
+    const yLineMid = (yHigh + yLow) / 2;
+    const gradeLabelY = Math.max(PAD_T + 14, yLineMid - 10);
+    const groundPts = `${x0},${yHigh.toFixed(1)} ${x1},${yLow.toFixed(1)} ${x1},${yBottom} ${x0},${yBottom}`;
+    const luklaLabel = luklaOffScale
+      ? 'LUKLA 11.7% REF (OFF-SCALE ↑)'
+      : 'LUKLA 11.7% REF';
 
-    return `
-<defs>
-  <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
-    <line x1="0" y1="0" x2="0" y2="8" stroke="#1f2226" stroke-width="1.5"/>
-  </pattern>
-  <clipPath id="plot-clip">
-    <rect x="${PAD_L}" y="${PAD_T}" width="${PLOT_W}" height="${PLOT_H + PAD_B}"/>
-  </clipPath>
-</defs>
-<polygon points="${groundPts}" fill="url(#hatch)" clip-path="url(#plot-clip)" />
-<polygon points="${groundPts}" fill="rgba(31,34,38,0.4)" clip-path="url(#plot-clip)" />
-<line x1="${x0}" y1="${SVG_H - PAD_B}" x2="${x1}" y2="${SVG_H - PAD_B}"
-  stroke="#1f2226" stroke-width="1"/>
-<line x1="${x0}" y1="${yLukla}" x2="${x1}" y2="${yLow}"
-  stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
-<text x="${x0 + 4}" y="${yLukla - 4}" fill="#8a8f98" font-size="8" letter-spacing="0.05em">
-  LUKLA REF 11.7%
-</text>
-<line x1="${x0}" y1="${yHigh}" x2="${x1}" y2="${yLow}"
-  stroke="${slopeHex}" stroke-width="2.5"/>
-<rect x="${x0 - 3}" y="${yHigh - 3}" width="6" height="6" fill="${slopeHex}"/>
-<rect x="${x1 - 3}" y="${yLow  - 3}" width="6" height="6" fill="${slopeHex}"/>
-<line x1="${x1 + 4}" y1="${yHigh}" x2="${x1 + 4}" y2="${yLow}"
-  stroke="#1f2226" stroke-width="1"/>
-<line x1="${x1 + 1}" y1="${yHigh}" x2="${x1 + 7}" y2="${yHigh}"
-  stroke="#1f2226" stroke-width="1"/>
-<line x1="${x1 + 1}" y1="${yLow}"  x2="${x1 + 7}" y2="${yLow}"
-  stroke="#1f2226" stroke-width="1"/>
-<text x="${xMid}" y="${yMid}" fill="${slopeHex}" font-size="11" text-anchor="middle"
-  font-weight="600" letter-spacing="0.04em">
-  ${slope.toFixed(2)}%
-</text>
-<text x="${PAD_L - 4}" y="${yHigh + 3}" fill="#8a8f98" font-size="9" text-anchor="end">
-  ${highElev}m
-</text>
-<text x="${PAD_L - 4}" y="${yLow + 3}" fill="#8a8f98" font-size="9" text-anchor="end">
-  ${lowElev}m
-</text>
-<text x="${xMid}" y="${SVG_H - PAD_B + 16}" fill="#8a8f98" font-size="9" text-anchor="middle">
-  ${length}m runway
-</text>
-    `.trim();
+    // Keep Lukla reference label clear of the dashed diagonal line
+    const placeLeft = luklaStartX > x0 + 210;
+    const luklaTextX = placeLeft
+      ? x0 + 6
+      : Math.max(x0 + 6, Math.min(x1 - 180, luklaStartX + 10));
+    const luklaTextY = luklaOffScale ? PAD_T + 13 : Math.max(PAD_T + 13, luklaStartY - 6);
+    const labelRectW = luklaOffScale ? 186 : 108;
+
+    elevSVG.innerHTML = `
+      <defs>
+        <pattern id="terrain-hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#1e232a" stroke-width="1.25"/>
+        </pattern>
+        <clipPath id="elev-clip">
+          <rect x="${x0}" y="${PAD_T}" width="${PLOT_W}" height="${PLOT_H}"/>
+        </clipPath>
+      </defs>
+
+      <!-- Subtle plot grid -->
+      <line x1="${x0}" y1="${PAD_T}" x2="${x1}" y2="${PAD_T}" stroke="#1a1e24" stroke-width="1"/>
+      <line x1="${x0}" y1="${yBottom}" x2="${x1}" y2="${yBottom}" stroke="#2d343e" stroke-width="1"/>
+
+      <!-- Terrain body -->
+      <polygon points="${groundPts}" fill="url(#terrain-hatch)" clip-path="url(#elev-clip)"/>
+      <polygon points="${groundPts}" fill="rgba(52, 211, 153, 0.045)" clip-path="url(#elev-clip)"/>
+
+      <!-- Lukla 11.7% reference slope (clipped) -->
+      <line x1="${luklaStartX.toFixed(1)}" y1="${luklaStartY.toFixed(1)}"
+            x2="${x1}" y2="${yLow.toFixed(1)}"
+            stroke="#6f7785" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"
+            clip-path="url(#elev-clip)"/>
+      <rect x="${(luklaTextX - 3).toFixed(1)}" y="${(luklaTextY - 10).toFixed(1)}" width="${labelRectW}" height="14" fill="#090a0c" fill-opacity="0.88"/>
+      <text x="${luklaTextX.toFixed(1)}" y="${luklaTextY.toFixed(1)}" fill="#9aa3b2" font-size="9.5" text-anchor="start" letter-spacing="0.05em">${luklaLabel}</text>
+
+      <!-- Runway centerline profile -->
+      <line x1="${x0}" y1="${yHigh.toFixed(1)}" x2="${x1}" y2="${yLow.toFixed(1)}" stroke="${slopeHex}" stroke-width="2.5"/>
+      <rect x="${x0 - 3}" y="${(yHigh - 3).toFixed(1)}" width="6" height="6" fill="${slopeHex}"/>
+      <rect x="${x1 - 3}" y="${(yLow - 3).toFixed(1)}" width="6" height="6" fill="${slopeHex}"/>
+
+      <!-- Vertical drop indicator at right edge -->
+      <line x1="${x1 + 8}" y1="${yHigh.toFixed(1)}" x2="${x1 + 8}" y2="${yLow.toFixed(1)}" stroke="#3f4754" stroke-width="1"/>
+      <line x1="${x1 + 4}" y1="${yHigh.toFixed(1)}" x2="${x1 + 12}" y2="${yHigh.toFixed(1)}" stroke="#3f4754" stroke-width="1"/>
+      <line x1="${x1 + 4}" y1="${yLow.toFixed(1)}" x2="${x1 + 12}" y2="${yLow.toFixed(1)}" stroke="#3f4754" stroke-width="1"/>
+
+      <!-- Grade readout -->
+      <text x="${xMid}" y="${gradeLabelY.toFixed(1)}" fill="${slopeHex}" font-size="12.5" font-weight="600" text-anchor="middle" letter-spacing="0.05em">${slopePct.toFixed(2)}% AVG GRADE</text>
+
+      <!-- Axis labels -->
+      <text x="${x0 - 8}" y="${(yHigh + 3).toFixed(1)}" fill="#eef0f2" font-size="10.5" text-anchor="end">${fmtInt(highElev)}m</text>
+      <text x="${x0 - 8}" y="${(yLow + 3).toFixed(1)}" fill="#8a929e" font-size="10.5" text-anchor="end">${fmtInt(lowElev)}m</text>
+      <text x="${x0}" y="${yBottom + 19}" fill="#7c8594" font-size="9.5" text-anchor="start" letter-spacing="0.05em">HIGH END</text>
+      <text x="${xMid}" y="${yBottom + 19}" fill="#eef0f2" font-size="10.5" text-anchor="middle" letter-spacing="0.04em">${fmtInt(length)} m RUNWAY</text>
+      <text x="${x1}" y="${yBottom + 19}" fill="#7c8594" font-size="9.5" text-anchor="end" letter-spacing="0.05em">LOW END</text>
+    `;
   }
 
   function updateCalculator() {
-    let length = parseFloat(lenInput.value);
-    let high   = parseFloat(highInput.value);
-    let low    = parseFloat(lowInput.value);
+    const length = parseFloat(lenInput.value);
+    const high   = parseFloat(highInput.value);
+    let low      = parseFloat(lowInput.value);
 
     if (low >= high) {
-      low = Math.max(0, high - 5);
-      lowInput.value = low;
+      low = Math.max(parseFloat(lowInput.min), high - 1);
+      lowInput.value = String(low);
     }
 
-    const drop  = high - low;
-    const slope = (drop / length) * 100;
+    const drop     = high - low;
+    const slopePct = (drop / length) * 100;
 
-    document.getElementById('val-length').textContent = `${length} m`;
-    document.getElementById('val-high').textContent   = `${high} m`;
-    document.getElementById('val-low').textContent    = `${low} m`;
-    document.getElementById('out-drop').textContent   = `${drop} m`;
-    document.getElementById('out-slope').textContent  = `${slope.toFixed(2)}%`;
+    document.getElementById('val-length').textContent = `${fmtInt(length)} m`;
+    document.getElementById('val-high').textContent   = `${fmtInt(high)} m`;
+    document.getElementById('val-low').textContent    = `${fmtInt(low)} m`;
 
-    document.getElementById('tbl-length').textContent = `${length} m`;
-    document.getElementById('tbl-elev').textContent   = `${low.toLocaleString()} – ${high.toLocaleString()} m`;
-    document.getElementById('tbl-slope').textContent  = `${slope.toFixed(2)}%`;
+    document.getElementById('out-drop').textContent   = `${fmtInt(drop)} m`;
+    document.getElementById('out-slope').textContent  = `${slopePct.toFixed(2)}%`;
 
-    let rating     = "STOL OPTIMAL";
-    let aircraft   = "Cessna 208B Grand Caravan, DHC-6 Twin Otter, Dornier 228";
-    let shortClass = "Caravan / Twin Otter";
-    let slopeColor = "text-emerald-400";
+    document.getElementById('tbl-length').textContent = `${fmtInt(length)} m`;
+    document.getElementById('tbl-elev').textContent   = `${fmtInt(low)} – ${fmtInt(high)} m`;
+    document.getElementById('tbl-slope').textContent  = `${slopePct.toFixed(2)}%`;
 
-    if (slope > 12) {
-      rating     = "EXTREME / LIMIT";
-      aircraft   = "Specialized STOL bush aircraft & rotary ops only";
-      shortClass = "Bush STOL / Heli";
-      slopeColor = "text-red-400";
-    } else if (slope > 8.5) {
-      rating     = "STEEP STOL";
-      aircraft   = "DHC-6 Twin Otter, Dornier 228, Pilatus PC-6 (high-skill ops)";
-      shortClass = "DHC-6 / Do 228";
-      slopeColor = "text-amber-400";
-    } else if (length >= 1100 && slope <= 4.5) {
-      rating     = "EXECUTIVE CAPABLE";
-      aircraft   = "Pilatus PC-12, King Air 350, light turbine executive aircraft";
-      shortClass = "PC-12 / King Air";
-      slopeColor = "text-emerald-400";
+    let rating     = 'STOL FAVORABLE';
+    let shortClass = 'DHC-6 / Caravan';
+    let aircraft   = 'Cessna 208B Grand Caravan, DHC-6 Twin Otter, Dornier 228 (subject to density-altitude & survey validation).';
+    let toneClass  = 'tone-emerald';
+
+    if (slopePct > 12) {
+      rating     = 'EXTREME / LIMIT';
+      shortClass = 'Bush STOL / Heli';
+      aircraft   = 'Specialized high-angle STOL bush aircraft & rotary operations only.';
+      toneClass  = 'tone-danger';
+    } else if (slopePct > 8.5) {
+      rating     = 'STEEP STOL';
+      shortClass = 'DHC-6 / Do 228';
+      aircraft   = 'DHC-6 Twin Otter, Dornier 228, Pilatus PC-6 (specialized steep-approach ops).';
+      toneClass  = 'tone-amber';
+    } else if (length >= 1100 && slopePct <= 4.5) {
+      rating     = 'LOW-GRADE STOL';
+      shortClass = 'STOL / Turboprop';
+      aircraft   = 'Cessna 208B Grand Caravan, DHC-6 Twin Otter, Pilatus PC-12, King Air 350 (subject to density-altitude & survey validation).';
+      toneClass  = 'tone-emerald';
     }
 
-    const outSlope = document.getElementById('out-slope');
-    const tblSlope = document.getElementById('tbl-slope');
-    outSlope.className = `mt-1 text-xl font-semibold ${slopeColor}`;
-    tblSlope.className = `font-medium ${slopeColor}`;
-    document.getElementById('out-rating').textContent   = rating;
-    document.getElementById('out-aircraft').textContent = `Eligible Class: ${aircraft}`;
-    document.getElementById('tbl-class').textContent    = shortClass;
+    const outSlope  = document.getElementById('out-slope');
+    const tblSlope  = document.getElementById('tbl-slope');
+    const outRating = document.getElementById('out-rating');
 
-    elevSVG.setAttribute('viewBox', `0 0 ${SVG_W} ${SVG_H}`);
-    elevSVG.innerHTML = buildElevSVG(length, high, low, slope);
+    outSlope.className    = `tel-val ${toneClass}`;
+    tblSlope.className    = `col-alpha ${toneClass}`;
+    outRating.textContent = rating;
+    document.getElementById('tbl-class').textContent = shortClass;
+    document.getElementById('out-aircraft').innerHTML = `<strong>Indicative Class:</strong> ${aircraft}`;
+
+    renderElevSVG(length, high, low, slopePct);
   }
 
-  lenInput.addEventListener('input',  updateCalculator);
+  function resetCalculatorToBaseline() {
+    lenInput.value  = String(SITE_CONFIG.defaults.runwayLength);
+    highInput.value = String(SITE_CONFIG.defaults.highElev);
+    lowInput.value  = String(SITE_CONFIG.defaults.lowElev);
+    updateCalculator();
+  }
+
+  lenInput.addEventListener('input', updateCalculator);
   highInput.addEventListener('input', updateCalculator);
-  lowInput.addEventListener('input',  updateCalculator);
-  updateCalculator();
+  lowInput.addEventListener('input', updateCalculator);
+  document.getElementById('reset-calc').addEventListener('click', resetCalculatorToBaseline);
+
+  resetCalculatorToBaseline();
 
 
   // =========================================================================
-  // 03 // TRACK SELECTOR
+  // 03 // STAKEHOLDER CATEGORY SELECTOR
   // =========================================================================
-  const trackBtns         = document.querySelectorAll('.track-btn');
-  const selectedTrackInput = document.getElementById('selected-track');
+  const trackBtns     = document.querySelectorAll('.track-btn');
+  const categoryInput = document.getElementById('inq-category');
+
+  function selectCategoryButton(targetBtn) {
+    trackBtns.forEach(btn => {
+      const isSelected = btn === targetBtn;
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+    categoryInput.value = targetBtn.dataset.category;
+  }
 
   trackBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      trackBtns.forEach(b => {
-        b.classList.remove('border-ink', 'bg-surface', 'text-ink');
-        b.classList.add('border-hairline', 'bg-obsidian', 'text-slateMeta');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('border-ink', 'bg-surface', 'text-ink');
-      btn.classList.remove('border-hairline', 'bg-obsidian', 'text-slateMeta');
-      btn.setAttribute('aria-pressed', 'true');
-      selectedTrackInput.value = btn.dataset.track;
-    });
+    btn.addEventListener('click', () => selectCategoryButton(btn));
   });
 
 
   // =========================================================================
-  // 04 // FORM SUBMISSION — wired to SITE_CONFIG.formEndpoint
+  // 04 // GATED INQUIRY FORM — Formspree (POST + Accept: application/json)
   // =========================================================================
-  const form         = document.getElementById('syndicate-form');
-  const confirmBox   = document.getElementById('form-confirmation');
-  const errorBox     = document.getElementById('form-error');
-  const submitBtn    = document.getElementById('form-submit');
-  const devNote      = document.getElementById('confirm-dev-note');
+  const form        = document.getElementById('inquiry-form');
+  const nameInput   = document.getElementById('inq-name');
+  const emailInput  = document.getElementById('inq-email');
+  const orgInput    = document.getElementById('inq-org');
+  const notesInput  = document.getElementById('inq-notes');
+  const submitBtn   = document.getElementById('form-submit');
+  const errorBanner = document.getElementById('form-status-error');
+  const errorText   = document.getElementById('form-error-text');
+  const successBox  = document.getElementById('form-status-success');
+  const successText = document.getElementById('form-success-text');
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errorBox.classList.add('hidden');
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    const payload = {
-      track:   selectedTrackInput.value,
-      name:    document.getElementById('inq-name').value.trim(),
-      email:   document.getElementById('inq-email').value.trim(),
-      org:     document.getElementById('inq-org').value.trim(),
-      note:    document.getElementById('inq-note').value.trim(),
-      site:    SITE_CONFIG.brandName,
-      timestamp: new Date().toISOString()
-    };
+  function clearFieldError(input) {
+    input.removeAttribute('aria-invalid');
+  }
 
-    if (!payload.name || !payload.email) {
-      errorBox.textContent = 'Full name and email are required.';
-      errorBox.classList.remove('hidden');
+  function showError(message, invalidEl) {
+    errorText.textContent = message;
+    errorBanner.classList.add('is-visible');
+    if (invalidEl) {
+      invalidEl.setAttribute('aria-invalid', 'true');
+      invalidEl.focus();
+    }
+  }
+
+  function hideError() {
+    errorBanner.classList.remove('is-visible');
+    errorText.textContent = '';
+  }
+
+  [nameInput, emailInput].forEach(el => {
+    el.addEventListener('input', () => {
+      clearFieldError(el);
+      if (errorBanner.classList.contains('is-visible')) hideError();
+    });
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    hideError();
+    clearFieldError(nameInput);
+    clearFieldError(emailInput);
+
+    const nameVal     = nameInput.value.trim();
+    const emailVal    = emailInput.value.trim();
+    const orgVal      = orgInput.value.trim();
+    const categoryVal = categoryInput.value.trim();
+    const notesVal    = notesInput.value.trim();
+
+    if (!nameVal) {
+      showError('Please enter your full name before submitting.', nameInput);
       return;
     }
 
-    const endpoint = (SITE_CONFIG.formEndpoint || '').trim();
-
-    if (!endpoint) {
-      console.info('[BALATUKAN AIRPARK] Form submission (no endpoint configured):', payload);
-      document.getElementById('confirm-track').textContent = payload.track;
-      devNote.classList.remove('hidden');
-      form.classList.add('hidden');
-      confirmBox.classList.remove('hidden');
+    if (!emailVal || !EMAIL_REGEX.test(emailVal)) {
+      showError('Please enter a valid email address (for example, name@organization.org).', emailInput);
       return;
     }
 
-    submitBtn.textContent = 'Transmitting...';
-    submitBtn.classList.add('form-btn-loading');
+    const formData = new FormData();
+    formData.append('name', nameVal);
+    formData.append('email', emailVal);
+    formData.append('organization', orgVal);
+    formData.append('category', categoryVal);
+    formData.append('notes', notesVal);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Transmitting Inquiry...';
     submitBtn.setAttribute('aria-busy', 'true');
 
     try {
-      const res = await fetch(endpoint, {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body:    JSON.stringify(payload)
+      const response = await fetch(SITE_CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: formData
       });
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || `Server returned ${res.status}`);
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const msg = Array.isArray(data.errors) && data.errors.length
+          ? data.errors.map(err => err.message).join(' ')
+          : (data.error || `Request returned HTTP ${response.status}.`);
+        throw new Error(msg);
       }
 
-      document.getElementById('confirm-track').textContent = payload.track;
-      devNote.classList.add('hidden');
-      form.classList.add('hidden');
-      confirmBox.classList.remove('hidden');
-
+      form.style.display = 'none';
+      successText.textContent = `Your inquiry under "${categoryVal}" has been transmitted for direct review. Any follow-up correspondence will be sent to ${emailVal}.`;
+      successBox.classList.add('is-visible');
     } catch (err) {
-      console.error('[BALATUKAN AIRPARK] Form error:', err);
-      errorBox.textContent = `Transmission failed: ${err.message}. Please try again or contact directly.`;
-      errorBox.classList.remove('hidden');
+      showError(`Unable to transmit inquiry: ${err.message || 'Network error. Please retry.'}`);
     } finally {
-      submitBtn.textContent = 'Log Dossier Access';
-      submitBtn.classList.remove('form-btn-loading');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Controlled Inquiry';
       submitBtn.removeAttribute('aria-busy');
     }
   });
 
   document.getElementById('reset-form').addEventListener('click', () => {
     form.reset();
-    errorBox.classList.add('hidden');
-    trackBtns.forEach(b => {
-      b.classList.remove('border-ink', 'bg-surface', 'text-ink');
-      b.classList.add('border-hairline', 'bg-obsidian', 'text-slateMeta');
-      b.setAttribute('aria-pressed', 'false');
-    });
-    trackBtns[0].classList.add('border-ink', 'bg-surface', 'text-ink');
-    trackBtns[0].classList.remove('border-hairline', 'bg-obsidian', 'text-slateMeta');
-    trackBtns[0].setAttribute('aria-pressed', 'true');
-    selectedTrackInput.value = trackBtns[0].dataset.track;
-    confirmBox.classList.add('hidden');
-    form.classList.remove('hidden');
+    hideError();
+    clearFieldError(nameInput);
+    clearFieldError(emailInput);
+    selectCategoryButton(trackBtns[0]);
+    successBox.classList.remove('is-visible');
+    form.style.display = '';
+    nameInput.focus();
   });
-
   </script>
 </body>
 </html>
