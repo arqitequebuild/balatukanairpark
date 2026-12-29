@@ -809,11 +809,18 @@
           <div>BALATUKAN AIRPARK · Site Alpha Dossier V2.1</div>
           <div>Concept, corridor framing, and digital infrastructure architected by <strong>LOUIEWOOD</strong></div>
         </div>
-        <div class="brief-foot-copy">© 2026–2027 BALATUKAN AIRPARK</div>
+        <div class="brief-foot-copy" id="footer-copy">© 2026 BALATUKAN AIRPARK</div>
       </footer>
 
     </article>
   </main>
+
+  <script>
+    const currentYear = new Date().getFullYear();
+    document.getElementById('footer-copy').textContent = currentYear > 2026
+      ? `© 2026–${currentYear} BALATUKAN AIRPARK`
+      : '© 2026 BALATUKAN AIRPARK';
+  </script>
 
 </body>
 </html>

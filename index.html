@@ -1911,7 +1911,7 @@
           Concept, corridor framing, and digital infrastructure architected by <a id="footer-architect" href="https://louiewood.com" target="_blank" rel="noopener noreferrer">LOUIEWOOD</a>
         </div>
       </div>
-      <div class="footer-copy">© 2026–2027 BALATUKAN AIRPARK</div>
+      <div class="footer-copy" id="footer-copy">© 2026 BALATUKAN AIRPARK</div>
     </div>
   </footer>
 
@@ -1969,6 +1969,11 @@
   const archLink = document.getElementById('footer-architect');
   archLink.textContent = SITE_CONFIG.architectName;
   archLink.href        = SITE_CONFIG.architectUrl;
+
+  const currentYear = new Date().getFullYear();
+  document.getElementById('footer-copy').textContent = currentYear > 2026
+    ? `© 2026–${currentYear} BALATUKAN AIRPARK`
+    : '© 2026 BALATUKAN AIRPARK';
 
 
   // =========================================================================
