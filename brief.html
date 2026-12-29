@@ -522,13 +522,41 @@
       padding-top: 10px;
       border-top: 1px solid var(--hairline);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px 14px;
+      flex-direction: column;
+      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 8.8px;
-      letter-spacing: 0.03em;
+      font-size: 8.2px;
+      letter-spacing: 0.02em;
       color: var(--meta);
+    }
+
+    .brief-foot-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (min-width: 641px), print {
+      .brief-foot-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 14px;
+      }
+      .brief-foot-top > div {
+        white-space: nowrap;
+      }
+    }
+
+    .brief-foot-copy {
+      padding-top: 7px;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      font-size: 7.4px;
+      letter-spacing: 0.1em;
+      color: var(--meta);
+      opacity: 0.78;
     }
 
     .brief-foot strong { color: var(--ink); font-weight: 600; }
@@ -777,8 +805,11 @@
 
       <!-- FOOTER -->
       <footer class="brief-foot">
-        <div><strong>BALATUKAN AIRPARK</strong> · Site Alpha Dossier V2.1 (Pre-Survey Concept Brief)</div>
-        <div>Concept, corridor framing, and digital infrastructure architected by <strong>LOUIEWOOD</strong> (2026).</div>
+        <div class="brief-foot-top">
+          <div>BALATUKAN AIRPARK · Site Alpha Dossier V2.1</div>
+          <div>Concept, corridor framing, and digital infrastructure architected by <strong>LOUIEWOOD</strong></div>
+        </div>
+        <div class="brief-foot-copy">© 2026 BALATUKAN AIRPARK</div>
       </footer>
 
     </article>

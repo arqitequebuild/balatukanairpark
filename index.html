@@ -1417,19 +1417,39 @@
     .footer-inner {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 18px;
       font-family: var(--font-mono);
       font-size: 11px;
       line-height: 1.6;
       color: var(--meta);
     }
 
-    @media (min-width: 720px) {
-      .footer-inner {
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 880px) {
+      .footer-top {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 24px;
       }
+      .footer-top > div {
+        white-space: nowrap;
+      }
+    }
+
+    .footer-copy {
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
     }
 
     .footer-credit a {
@@ -1885,10 +1905,13 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>BALATUKAN AIRPARK · Site Alpha Dossier V2.1</div>
-      <div class="footer-credit">
-        Concept, corridor framing, and digital infrastructure architected by <a id="footer-architect" href="https://louiewood.com" target="_blank" rel="noopener noreferrer">LOUIEWOOD</a> (2026).
+      <div class="footer-top">
+        <div>BALATUKAN AIRPARK · Site Alpha Dossier V2.1</div>
+        <div class="footer-credit">
+          Concept, corridor framing, and digital infrastructure architected by <a id="footer-architect" href="https://louiewood.com" target="_blank" rel="noopener noreferrer">LOUIEWOOD</a>
+        </div>
       </div>
+      <div class="footer-copy">© 2026 BALATUKAN AIRPARK</div>
     </div>
   </footer>
 
